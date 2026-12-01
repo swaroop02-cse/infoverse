@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f5f8ff;
+  --foreground: #101d3a;
+  --card: #ffffff;
+  --card-foreground: #101d3a;
+  --popover: #ffffff;
+  --popover-foreground: #101d3a;
+  --primary: #1746a2;
+  --primary-foreground: #ffffff;
+  --secondary: #2563eb;
+  --secondary-foreground: #ffffff;
+  --accent: #6d5dfb;
+  --accent-foreground: #ffffff;
+  --muted: #eaf0ff;
+  --muted-foreground: #475569;
+  --border: #dbe4f8;
+  --input: #cbd8f3;
+  --ring: #2563eb;
+  --success: #16a36a;
+  --warning: #f59e0b;
+  --danger: #dc2626;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: #0b1224;
+  --foreground: #f1f5ff;
+  --card: #111b33;
+  --card-foreground: #f1f5ff;
+  --popover: #111b33;
+  --popover-foreground: #f1f5ff;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #2563eb;
+  --secondary-foreground: #ffffff;
+  --accent: #8174ff;
+  --accent-foreground: #ffffff;
+  --muted: #1b2848;
+  --muted-foreground: #94a3b8;
+  --border: #1e2e52;
+  --input: #273963;
+  --ring: #60a5fa;
+  --success: #22c55e;
+  --warning: #fbbf24;
+  --danger: #f87171;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", "Inter", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
