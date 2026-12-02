@@ -41,19 +41,19 @@ double_confirm_changes = true
 enable_confirmations = false
 
 [functions.payment-create-order]
-verify_jwt = true
+verify_jwt = false
 
 [functions.payment-verify]
-verify_jwt = true
+verify_jwt = false
 
 [functions.razorpay-webhook]
 verify_jwt = false
 
 [functions.claims-notify]
-verify_jwt = true
+verify_jwt = false
 
 [functions.renewal-reminders]
 verify_jwt = false
 
 [functions.document-signed-url]
-verify_jwt = true
+verify_jwt = false

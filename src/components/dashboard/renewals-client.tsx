@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { invokeEdgeFunction } from "@/lib/supabase/functions";
 import { daysUntil, formatDate, formatInr } from "@/lib/utils";
 
 interface RenewalRow {
@@ -28,20 +28,20 @@ export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
   async function handleRenewPay(renewalId: string) {
     setBusyId(renewalId);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const { data: orderData, error: orderErr } = await supabase.functions.invoke(
-        "payment-create-order",
-        { body: { renewalId } }
-      );
+      const { data: orderData, error: orderErr } = await invokeEdgeFunction<{
+        payment: { id: string };
+        mode: string;
+      }>("payment-create-order", { renewalId });
       if (orderErr || !orderData?.payment) {
-        throw new Error(orderErr?.message || "Could not create renewal payment order.");
+        throw new Error(orderErr || "Could not create renewal payment order.");
       }
 
       if (orderData.mode === "DEMO_MODE") {
-        const { error: verifyErr } = await supabase.functions.invoke("payment-verify", {
-          body: { paymentId: orderData.payment.id, demo_confirm: true },
+        const { error: verifyErr } = await invokeEdgeFunction("payment-verify", {
+          paymentId: orderData.payment.id,
+          demo_confirm: true,
         });
-        if (verifyErr) throw new Error(verifyErr.message);
+        if (verifyErr) throw new Error(verifyErr);
         toast.success("Demo renewal payment recorded! Awaiting insurer renewal confirmation.");
         router.refresh();
       } else {

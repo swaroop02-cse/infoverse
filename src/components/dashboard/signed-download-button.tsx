@@ -4,7 +4,7 @@ import * as React from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { invokeEdgeFunction } from "@/lib/supabase/functions";
 
 export function SignedDownloadButton({
   documentId,
@@ -18,13 +18,13 @@ export function SignedDownloadButton({
   async function handleDownload() {
     setLoading(true);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const { data, error } = await supabase.functions.invoke("document-signed-url", {
-        body: { documentId, expiresIn: 120 },
-      });
+      const { data, error } = await invokeEdgeFunction<{ signedUrl: string }>(
+        "document-signed-url",
+        { documentId, expiresIn: 120 }
+      );
 
       if (error || !data?.signedUrl) {
-        throw new Error(error?.message || "Failed to obtain signed download URL.");
+        throw new Error(error || "Failed to obtain signed download URL.");
       }
       window.open(data.signedUrl, "_blank", "noopener,noreferrer");
     } catch (err) {

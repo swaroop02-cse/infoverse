@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input, Label, SelectNative, Textarea } from "@/components/ui/form-controls";
 import { AlertBox } from "@/components/ui/feedback";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { invokeEdgeFunction } from "@/lib/supabase/functions";
 import { claimSubmissionSchema, validateUploadFile } from "@/lib/validation/schemas";
 import { sanitizeFileName } from "@/lib/utils";
 import type { Profile } from "@/types/database";
@@ -196,9 +197,7 @@ export function ClaimSubmissionForm({
       }
 
       // Invoke claims-notify Edge Function (non-blocking if Edge Function server isn't running)
-      await supabase.functions.invoke("claims-notify", {
-        body: { claimId: claim.id },
-      }).catch(() => null);
+      await invokeEdgeFunction("claims-notify", { claimId: claim.id }).catch(() => null);
 
       toast.success(`Claim ${claim.claim_number} submitted!`);
       router.push(`/dashboard/claims/${claim.id}`);

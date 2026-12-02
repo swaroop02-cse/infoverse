@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { invokeEdgeFunction } from "@/lib/supabase/functions";
 import { recordAdminAuditLog } from "@/lib/admin/audit";
 import { formatDate, formatInr } from "@/lib/utils";
 import type { UserRole } from "@/types/database";
@@ -38,9 +39,11 @@ export function RenewalsManager({
   async function triggerReminders() {
     setRunningCron(true);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const { data, error } = await supabase.functions.invoke("renewal-reminders", { body: {} });
-      if (error) throw error;
+      const { data, error } = await invokeEdgeFunction<{ remindersDispatched?: number }>(
+        "renewal-reminders",
+        {}
+      );
+      if (error) throw new Error(error);
       toast.success(`Reminder worker executed. Dispatched ${data?.remindersDispatched ?? 0} reminder(s).`);
       router.refresh();
     } catch (err) {

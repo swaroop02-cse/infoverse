@@ -10,6 +10,7 @@ import { Input, Label, SelectNative, Textarea } from "@/components/ui/form-contr
 import { AlertBox } from "@/components/ui/feedback";
 import { DemoDataBadge } from "@/components/brand/infoverse-logo";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
+import { invokeEdgeFunction } from "@/lib/supabase/functions";
 import { formatInr, formatInrCompact } from "@/lib/utils";
 import type { InsurancePolicy, Profile } from "@/types/database";
 
@@ -126,21 +127,20 @@ export function PolicyApplicationWizard({
       setApplicationRecord(createdApp);
 
       // Step 7: Create Payment Order via trusted Supabase Edge Function
-      const { data: orderData, error: fnErr } = await supabase.functions.invoke(
-        "payment-create-order",
-        {
-          body: { applicationId: createdApp.id },
-        }
-      );
+      const { data: orderData, error: fnErr } = await invokeEdgeFunction<{
+        payment: { id: string; amount_inr: number; razorpay_order_id: string };
+        mode: string;
+        razorpayKeyId?: string | null;
+      }>("payment-create-order", { applicationId: createdApp.id });
 
       if (fnErr || !orderData?.payment) {
         throw new Error(
-          fnErr?.message ||
-            "Payment Edge Function error. Ensure Supabase Edge Functions are served/deployed (payment-create-order)."
+          fnErr ||
+            "Payment Edge Function error. Ensure Supabase Edge Functions are deployed (payment-create-order)."
         );
       }
 
-      setPaymentOrder(orderData);
+      setPaymentOrder(orderData as never);
       setStep(5);
       toast.success(`Application ${createdApp.application_number} submitted. Ready for payment verification.`);
     } catch (err) {
@@ -154,15 +154,12 @@ export function PolicyApplicationWizard({
     if (!paymentOrder) return;
     setSubmitting(true);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const { error } = await supabase.functions.invoke("payment-verify", {
-        body: {
-          paymentId: paymentOrder.payment.id,
-          demo_confirm: true,
-        },
+      const { error } = await invokeEdgeFunction("payment-verify", {
+        paymentId: paymentOrder.payment.id,
+        demo_confirm: true,
       });
       if (error) {
-        throw new Error(error.message);
+        throw new Error(error);
       }
       setCompleted(true);
       setStep(6);
@@ -209,17 +206,14 @@ export function PolicyApplicationWizard({
           razorpay_payment_id: string;
           razorpay_signature: string;
         }) => {
-          const supabase = createBrowserSupabaseClient();
-          const { error } = await supabase.functions.invoke("payment-verify", {
-            body: {
-              paymentId: paymentOrder.payment.id,
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_signature: response.razorpay_signature,
-            },
+          const { error } = await invokeEdgeFunction("payment-verify", {
+            paymentId: paymentOrder.payment.id,
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
           });
           if (error) {
-            toast.error(`Signature verification failed: ${error.message}`);
+            toast.error(`Signature verification failed: ${error}`);
             return;
           }
           setCompleted(true);
