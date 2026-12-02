@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
 import { invokeEdgeFunction } from "@/lib/supabase/functions";
+import { DemoCheckoutPanel } from "@/components/payments/demo-checkout-panel";
 import { daysUntil, formatDate, formatInr } from "@/lib/utils";
 
 interface RenewalRow {
@@ -24,31 +25,57 @@ interface RenewalRow {
 export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
   const router = useRouter();
   const [busyId, setBusyId] = React.useState<string | null>(null);
+  const [pendingDemoOrder, setPendingDemoOrder] = React.useState<{
+    renewalId: string;
+    renewalNumber: string;
+    paymentId: string;
+    amountInr: number;
+    receiptNumber: string;
+  } | null>(null);
 
-  async function handleRenewPay(renewalId: string) {
-    setBusyId(renewalId);
+  async function handleRenewPay(r: RenewalRow) {
+    setBusyId(r.id);
     try {
       const { data: orderData, error: orderErr } = await invokeEdgeFunction<{
-        payment: { id: string };
+        payment: { id: string; amount_inr: number; receipt_number: string };
         mode: string;
-      }>("payment-create-order", { renewalId });
+      }>("payment-create-order", { renewalId: r.id });
       if (orderErr || !orderData?.payment) {
         throw new Error(orderErr || "Could not create renewal payment order.");
       }
 
       if (orderData.mode === "DEMO_MODE") {
-        const { error: verifyErr } = await invokeEdgeFunction("payment-verify", {
+        setPendingDemoOrder({
+          renewalId: r.id,
+          renewalNumber: r.renewal_number,
           paymentId: orderData.payment.id,
-          demo_confirm: true,
+          amountInr: Number(orderData.payment.amount_inr || r.renewal_premium_inr),
+          receiptNumber: orderData.payment.receipt_number,
         });
-        if (verifyErr) throw new Error(verifyErr);
-        toast.success("Demo renewal payment recorded! Awaiting insurer renewal confirmation.");
-        router.refresh();
       } else {
         toast.info("Razorpay order created; proceed in payment dialog.");
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Renewal payment failed.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleConfirmDemoRenewal() {
+    if (!pendingDemoOrder) return;
+    setBusyId(pendingDemoOrder.renewalId);
+    try {
+      const { error: verifyErr } = await invokeEdgeFunction("payment-verify", {
+        paymentId: pendingDemoOrder.paymentId,
+        demo_confirm: true,
+      });
+      if (verifyErr) throw new Error(verifyErr);
+      toast.success("Demo renewal payment recorded! Awaiting insurer renewal confirmation.");
+      setPendingDemoOrder(null);
+      router.refresh();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Demo renewal verification failed.");
     } finally {
       setBusyId(null);
     }
@@ -101,7 +128,7 @@ export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
                     type="button"
                     size="sm"
                     disabled={busyId === r.id}
-                    onClick={() => handleRenewPay(r.id)}
+                    onClick={() => handleRenewPay(r)}
                   >
                     <CreditCard className="h-3.5 w-3.5" />
                     {busyId === r.id ? "Processing..." : "Pay & Request Renewal"}
@@ -109,6 +136,18 @@ export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
                 )}
               </div>
             </CardContent>
+            {pendingDemoOrder?.renewalId === r.id && (
+              <div className="border-t border-[#dbe4f8] p-4 dark:border-slate-800">
+                <DemoCheckoutPanel
+                  amountInr={pendingDemoOrder.amountInr}
+                  referenceLabel={`Renewal ${pendingDemoOrder.renewalNumber}`}
+                  receiptNumber={pendingDemoOrder.receiptNumber}
+                  submitting={busyId === r.id}
+                  onCancel={() => setPendingDemoOrder(null)}
+                  onConfirm={() => handleConfirmDemoRenewal()}
+                />
+              </div>
+            )}
           </Card>
         );
       })}

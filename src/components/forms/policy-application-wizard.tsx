@@ -11,6 +11,7 @@ import { AlertBox } from "@/components/ui/feedback";
 import { DemoDataBadge } from "@/components/brand/infoverse-logo";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { invokeEdgeFunction } from "@/lib/supabase/functions";
+import { DemoCheckoutPanel } from "@/components/payments/demo-checkout-panel";
 import { formatInr, formatInrCompact } from "@/lib/utils";
 import type { InsurancePolicy, Profile } from "@/types/database";
 
@@ -504,28 +505,26 @@ export function PolicyApplicationWizard({
               {paymentOrder.notice}
             </AlertBox>
 
-            <div className="rounded-xl bg-[#F5F8FF] p-4 flex items-center justify-between dark:bg-slate-900">
-              <span className="text-sm font-medium">Amount Payable</span>
-              <span className="text-xl font-bold text-[#1746A2] dark:text-blue-400">
-                {formatInr(paymentOrder.payment.amount_inr)}
-              </span>
-            </div>
-
             {paymentOrder.mode === "RAZORPAY_TEST" && paymentOrder.razorpayKeyId ? (
-              <Button type="button" size="lg" className="w-full" onClick={handleRazorpayCheckout} disabled={submitting}>
-                Pay via Razorpay Test Checkout
-              </Button>
+              <>
+                <div className="rounded-xl bg-[#F5F8FF] p-4 flex items-center justify-between dark:bg-slate-900">
+                  <span className="text-sm font-medium">Amount Payable</span>
+                  <span className="text-xl font-bold text-[#1746A2] dark:text-blue-400">
+                    {formatInr(paymentOrder.payment.amount_inr)}
+                  </span>
+                </div>
+                <Button type="button" size="lg" className="w-full" onClick={handleRazorpayCheckout} disabled={submitting}>
+                  Pay via Razorpay Test Checkout
+                </Button>
+              </>
             ) : (
-              <Button
-                type="button"
-                size="lg"
-                variant="success"
-                className="w-full"
-                onClick={handleDemoVerifyPayment}
-                disabled={submitting}
-              >
-                {submitting ? "Verifying via Edge Function..." : "Complete Demo Test Payment (No Real Funds)"}
-              </Button>
+              <DemoCheckoutPanel
+                amountInr={paymentOrder.payment.amount_inr}
+                referenceLabel={`Application ${applicationRecord.application_number}`}
+                receiptNumber={paymentOrder.payment.receipt_number}
+                submitting={submitting}
+                onConfirm={() => handleDemoVerifyPayment()}
+              />
             )}
           </CardContent>
         </Card>
