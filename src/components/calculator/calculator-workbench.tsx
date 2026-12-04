@@ -212,8 +212,8 @@ export function CalculatorWorkbench({
             className={cn(
               "rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
               tab === t.id
-                ? "bg-[#1746A2] text-white shadow-sm"
-                : "border border-[#dbe4f8] bg-white text-slate-700 hover:bg-blue-50 dark:border-slate-800 dark:bg-[#111b33] dark:text-slate-200"
+                ? "bg-[#9E0B22] text-white shadow-sm"
+                : "border border-[#EFE6E2] bg-white text-slate-700 hover:bg-blue-50 dark:border-slate-800 dark:bg-[#1D1517] dark:text-slate-200"
             )}
           >
             {t.label}
@@ -973,12 +973,12 @@ export function CalculatorWorkbench({
               </CardContent>
             </Card>
           ) : (
-            <Card className="border-[#2563EB] shadow-md">
+            <Card className="border-[#9E0B22] shadow-md">
               <CardHeader>
                 <div className="mb-2">
                   <DemoDataBadge label="DEMO ESTIMATE – NOT AN ACTUAL QUOTE" />
                 </div>
-                <CardTitle className="text-2xl text-[#1746A2] dark:text-blue-400">
+                <CardTitle className="text-2xl text-[#9E0B22] dark:text-blue-400">
                   {formatInr(result.estimatedPeriodicPremiumInr)}
                   <span className="ml-1.5 text-sm font-normal text-slate-500">
                     ({result.paymentFrequency})
@@ -993,14 +993,14 @@ export function CalculatorWorkbench({
                   {result.explanation}
                 </p>
 
-                <div className="rounded-xl bg-[#F5F8FF] p-3.5 space-y-2 dark:bg-slate-900">
+                <div className="rounded-xl bg-[#F6ECE9] p-3.5 space-y-2 dark:bg-slate-900">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                     Calculation Breakdown
                   </p>
                   {result.breakdown.map((b, idx) => (
                     <div key={idx} className="flex items-start justify-between text-xs gap-3">
                       <div>
-                        <p className="font-medium text-[#101D3A] dark:text-white">{b.label}</p>
+                        <p className="font-medium text-[#1D1313] dark:text-white">{b.label}</p>
                         <p className="text-[11px] text-slate-500">{b.note}</p>
                       </div>
                       <span className="font-semibold shrink-0">{formatInr(b.amountInr)}</span>
@@ -1045,7 +1045,7 @@ export function CalculatorWorkbench({
             <Card>
               <CardHeader>
                 <CardTitle className="text-base flex items-center gap-2">
-                  <Info className="h-4 w-4 text-[#2563EB]" />
+                  <Info className="h-4 w-4 text-[#9E0B22]" />
                   Matching Sample Plans in Catalog
                 </CardTitle>
               </CardHeader>
@@ -1053,7 +1053,7 @@ export function CalculatorWorkbench({
                 {matchingPlans.slice(0, 3).map((plan) => (
                   <div
                     key={plan.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-[#dbe4f8] p-3 dark:border-slate-800"
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#EFE6E2] p-3 dark:border-slate-800"
                   >
                     <div>
                       <p className="text-sm font-semibold">{plan.name}</p>

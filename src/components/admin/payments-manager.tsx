@@ -184,10 +184,10 @@ export function PaymentsManager({
           </SelectNative>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white dark:border-slate-800 dark:bg-[#111b33]">
+        <div className="overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white dark:border-slate-800 dark:bg-[#1D1517]">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+              <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
                 <th className="p-4">Payment ID &amp; Method</th>
                 <th className="p-4">Customer</th>
                 <th className="p-4">UTR / Payer UPI</th>
@@ -263,7 +263,7 @@ export function PaymentsManager({
 
       {/* Refund Requests Section */}
       <div className="space-y-3">
-        <h3 className="text-base font-bold text-[#101D3A] dark:text-white">
+        <h3 className="text-base font-bold text-[#1D1313] dark:text-white">
           Customer Refund Requests ({refundRequests.length})
         </h3>
         {refundRequests.length === 0 ? (
@@ -273,7 +273,7 @@ export function PaymentsManager({
             {refundRequests.map((req) => (
               <div
                 key={req.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dbe4f8] bg-white p-4 text-xs dark:border-slate-800 dark:bg-[#111b33]"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFE6E2] bg-white p-4 text-xs dark:border-slate-800 dark:bg-[#1D1517]"
               >
                 <div>
                   <p className="font-mono font-bold">

@@ -50,10 +50,10 @@ export default async function CustomerPoliciesPage() {
       ) : (
         <>
           {/* Desktop Data Table */}
-          <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white shadow-xs dark:border-slate-800 dark:bg-[#111b33]">
+          <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white shadow-xs dark:border-slate-800 dark:bg-[#1D1517]">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
+                <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
                   <th className="p-4">Policy Number / ID</th>
                   <th className="p-4">Provider &amp; Plan</th>
                   <th className="p-4">Category</th>
@@ -71,7 +71,7 @@ export default async function CustomerPoliciesPage() {
                     className="border-b border-slate-100 last:border-0 dark:border-slate-800/80"
                   >
                     <td className="p-4 font-mono text-xs">
-                      <p className="font-semibold text-[#101D3A] dark:text-white">
+                      <p className="font-semibold text-[#1D1313] dark:text-white">
                         {pol.policy_number}
                       </p>
                       <p className="text-[11px] text-slate-400">{pol.id.slice(0, 8)}…</p>
@@ -134,7 +134,7 @@ export default async function CustomerPoliciesPage() {
                     </div>
                     <StatusBadge status={pol.status} />
                   </div>
-                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F5F8FF] p-3 text-xs dark:bg-slate-900">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F6ECE9] p-3 text-xs dark:bg-slate-900">
                     <div>
                       <span className="text-slate-500">Premium:</span>{" "}
                       <strong>{formatInr(pol.premium_inr)}</strong>

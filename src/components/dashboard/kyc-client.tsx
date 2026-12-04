@@ -46,17 +46,34 @@ export function KycClient({
       if (file) {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
         const path = `${userId}/kyc/${Date.now()}-${safeName}`;
-        const { error: upErr } = await supabase.storage
-          .from("identity-documents")
+        let targetBucket = "identity-documents";
+        let { error: upErr } = await supabase.storage
+          .from(targetBucket)
           .upload(path, file, { contentType: file.type, upsert: false });
-        if (upErr) throw new Error(upErr.message);
+
+        if (upErr && upErr.message.toLowerCase().includes("bucket not found")) {
+          targetBucket = "documents";
+          const fallback = await supabase.storage
+            .from(targetBucket)
+            .upload(path, file, { contentType: file.type, upsert: false });
+          upErr = fallback.error;
+        }
+
+        if (upErr) {
+          if (upErr.message.toLowerCase().includes("bucket not found")) {
+            throw new Error(
+              "Storage bucket not initialized in Supabase. Run the storage bucket SQL from 202612020002_complete_platform_upgrade.sql in Supabase SQL Editor."
+            );
+          }
+          throw new Error(upErr.message);
+        }
 
         const { data: docRow, error: docErr } = await supabase
           .from("documents")
           .insert({
             user_id: userId,
             document_type: "IDENTITY_VERIFICATION",
-            bucket_name: "identity-documents",
+            bucket_name: targetBucket,
             file_name: file.name,
             storage_path: path,
             mime_type: file.type || "application/octet-stream",
@@ -130,7 +147,7 @@ export function KycClient({
               <div className="mt-1 flex items-center gap-2">
                 <label
                   htmlFor="kyc-file"
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#dbe4f8] bg-white px-3 py-2 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#EFE6E2] bg-white px-3 py-2 text-xs font-medium hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900"
                 >
                   <Upload className="h-3.5 w-3.5" />
                   {file ? file.name : "Upload ID"}
@@ -163,7 +180,7 @@ export function KycClient({
             {submissions.map((s) => (
               <div
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dbe4f8] p-3 text-xs dark:border-slate-800"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EFE6E2] p-3 text-xs dark:border-slate-800"
               >
                 <div>
                   <p className="font-mono font-semibold">

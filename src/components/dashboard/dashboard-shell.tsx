@@ -111,7 +111,7 @@ export function DashboardShell({
                 className={cn(
                   "flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#1746A2] text-white shadow-xs"
+                    ? "bg-[#9E0B22] text-white shadow-xs"
                     : "text-slate-700 hover:bg-[#EAF0FF] dark:text-slate-300 dark:hover:bg-slate-800"
                 )}
               >
@@ -120,7 +120,7 @@ export function DashboardShell({
                   <span>{item.label}</span>
                 </span>
                 {item.href === "/dashboard/notifications" && unreadNotificationsCount > 0 && (
-                  <span className="rounded-full bg-[#6D5DFB] px-2 py-0.5 text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-[#00A86B] px-2 py-0.5 text-[10px] font-bold text-white">
                     {unreadNotificationsCount}
                   </span>
                 )}
@@ -130,11 +130,11 @@ export function DashboardShell({
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-[#dbe4f8] pt-4 dark:border-slate-800">
+      <div className="space-y-2 border-t border-[#EFE6E2] pt-4 dark:border-slate-800">
         {["ADMIN", "SUPPORT_AGENT"].includes(profile.role) && (
           <Button asChild variant="outline" size="sm" className="w-full justify-start">
             <Link href="/admin">
-              <ShieldAlert className="h-4 w-4 text-[#6D5DFB]" />
+              <ShieldAlert className="h-4 w-4 text-[#00A86B]" />
               Switch to Admin Portal
             </Link>
           </Button>
@@ -152,9 +152,9 @@ export function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F5F8FF] dark:bg-[#0b1224]">
+    <div className="min-h-screen flex bg-[#F6ECE9] dark:bg-[#140E10]">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex w-68 shrink-0 flex-col border-r border-[#dbe4f8] bg-white p-4 dark:border-slate-800 dark:bg-[#111b33]">
+      <aside className="hidden lg:flex w-68 shrink-0 flex-col border-r border-[#EFE6E2] bg-white p-4 dark:border-slate-800 dark:bg-[#1D1517]">
         {sidebarContent}
       </aside>
 
@@ -165,7 +165,7 @@ export function DashboardShell({
             className="fixed inset-0 bg-slate-900/40"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-[#111b33]">
+          <aside className="relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-[#1D1517]">
             {sidebarContent}
           </aside>
         </div>
@@ -173,7 +173,7 @@ export function DashboardShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#dbe4f8] bg-white/95 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-[#111b33]/95 no-print">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#EFE6E2] bg-white/95 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-[#1D1517]/95 no-print">
           <div className="flex items-center gap-3">
             <Button
               type="button"
@@ -187,7 +187,7 @@ export function DashboardShell({
             </Button>
             <div>
               <p className="text-xs text-slate-500 dark:text-slate-400">Customer Portal</p>
-              <p className="text-sm font-semibold text-[#101D3A] dark:text-white truncate max-w-[200px] sm:max-w-xs">
+              <p className="text-sm font-semibold text-[#1D1313] dark:text-white truncate max-w-[200px] sm:max-w-xs">
                 {profile.full_name}
               </p>
             </div>

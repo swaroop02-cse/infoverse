@@ -48,7 +48,7 @@ export default async function CustomerPaymentsPage() {
         />
       )}
 
-      <Card className="bg-[#F5F8FF]/60 dark:bg-slate-900/40">
+      <Card className="bg-[#F6ECE9]/60 dark:bg-slate-900/40">
         <CardContent className="p-4 text-xs text-slate-600 dark:text-slate-400">
           Security &amp; Verification Notice: INFOVERSE uses Direct UPI without third-party gateways and never stores UPI PINs or banking passwords. Payments remain in Verification Pending until confirmed by an administrator or a bank-provided merchant UPI verification API.
         </CardContent>

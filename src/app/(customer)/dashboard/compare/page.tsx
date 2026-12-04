@@ -42,7 +42,7 @@ export default async function DashboardComparePage() {
             {(savedComparisons ?? []).map((cmp) => (
               <div
                 key={cmp.id}
-                className="rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] p-3 text-xs dark:border-slate-800 dark:bg-slate-900"
+                className="rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] p-3 text-xs dark:border-slate-800 dark:bg-slate-900"
               >
                 <p className="font-semibold text-sm">{cmp.title}</p>
                 <p className="text-slate-500 mt-0.5">

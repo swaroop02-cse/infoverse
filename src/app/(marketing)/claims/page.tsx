@@ -56,7 +56,7 @@ export default function PublicClaimsPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <ClipboardList className="h-5 w-5 text-[#2563EB]" />
+            <ClipboardList className="h-5 w-5 text-[#9E0B22]" />
             Timestamped Claim Status Lifecycle
           </CardTitle>
           <CardDescription>
@@ -68,9 +68,9 @@ export default function PublicClaimsPage() {
             {CLAIM_WORKFLOW_STAGES.map((stage, i) => (
               <div
                 key={stage}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] px-3 py-2 text-xs font-semibold text-[#101D3A] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] px-3 py-2 text-xs font-semibold text-[#1D1313] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
               >
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1746A2] text-[10px] text-white">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#9E0B22] text-[10px] text-white">
                   {i + 1}
                 </span>
                 {stage}
@@ -94,7 +94,7 @@ export default function PublicClaimsPage() {
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-base flex items-center gap-2">
-                    <FileCheck2 className="h-4 w-4 text-[#2563EB]" />
+                    <FileCheck2 className="h-4 w-4 text-[#9E0B22]" />
                     {cat.name} Claims
                   </CardTitle>
                   <Badge variant="outline">{cat.documentChecklist.length} items</Badge>
@@ -104,12 +104,12 @@ export default function PublicClaimsPage() {
                 {cat.documentChecklist.map((doc) => (
                   <div
                     key={doc.name}
-                    className="flex items-start justify-between gap-2 rounded-lg bg-[#F5F8FF] px-3 py-2 text-xs dark:bg-slate-900"
+                    className="flex items-start justify-between gap-2 rounded-lg bg-[#F6ECE9] px-3 py-2 text-xs dark:bg-slate-900"
                   >
                     <div className="flex items-start gap-2">
                       <CheckCircle2 className="h-3.5 w-3.5 text-[#16A36A] shrink-0 mt-0.5" />
                       <div>
-                        <p className="font-semibold text-[#101D3A] dark:text-white">
+                        <p className="font-semibold text-[#1D1313] dark:text-white">
                           {doc.name}
                         </p>
                         <p className="text-slate-500">{doc.description}</p>
@@ -135,7 +135,7 @@ export default function PublicClaimsPage() {
         </CardHeader>
         <CardContent className="text-sm text-slate-700 dark:text-slate-300">
           Uploaded claim documents are stored inside private Supabase Storage buckets protected by strict Row Level Security and never exposed via public URLs. Authenticated customers can submit and track claims from{" "}
-          <Link href="/dashboard/claims" className="font-semibold text-[#1746A2] underline dark:text-blue-400">
+          <Link href="/dashboard/claims" className="font-semibold text-[#9E0B22] underline dark:text-blue-400">
             My Claims
           </Link>.
         </CardContent>

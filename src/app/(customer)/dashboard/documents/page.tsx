@@ -7,21 +7,29 @@ export default async function CustomerDocumentsPage() {
   const { supabase, user } = await getAuthenticatedProfile();
   if (!supabase || !user) return null;
 
-  const [{ data: docs }, { data: policies }, { data: claims }] = await Promise.all([
-    supabase
-      .from("documents")
-      .select("*")
-      .eq("user_id", user.id)
-      .order("created_at", { ascending: false }),
-    supabase
-      .from("user_policies")
-      .select("id, policy_number")
-      .eq("user_id", user.id),
-    supabase
-      .from("claims")
-      .select("id, claim_number")
-      .eq("user_id", user.id),
-  ]);
+  const [{ data: docs }, { data: policies }, { data: applications }, { data: claims }] =
+    await Promise.all([
+      supabase
+        .from("documents")
+        .select("*")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("user_policies")
+        .select("id, policy_number, infoverse_policy_id")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("policy_applications")
+        .select("id, application_number, status")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false }),
+      supabase
+        .from("claims")
+        .select("id, claim_number, status")
+        .eq("user_id", user.id)
+        .order("submitted_at", { ascending: false }),
+    ]);
 
   return (
     <div className="space-y-6">
@@ -37,6 +45,7 @@ export default async function CustomerDocumentsPage() {
         userId={user.id}
         initialDocs={docs ?? []}
         policies={policies ?? []}
+        applications={applications ?? []}
         claims={claims ?? []}
       />
     </div>

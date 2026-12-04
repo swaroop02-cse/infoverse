@@ -29,7 +29,7 @@ export function CatalogExplorer() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-3 rounded-2xl border border-[#dbe4f8] bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#111b33]">
+      <div className="flex flex-col gap-3 rounded-2xl border border-[#EFE6E2] bg-white p-4 sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#1D1517]">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <Input

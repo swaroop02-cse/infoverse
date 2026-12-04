@@ -149,7 +149,7 @@ function LoginForm() {
             onClick={() => setMode("email")}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold cursor-pointer transition-colors ${
               mode === "email"
-                ? "bg-white text-[#1746A2] shadow-xs dark:bg-slate-800 dark:text-white"
+                ? "bg-white text-[#9E0B22] shadow-xs dark:bg-slate-800 dark:text-white"
                 : "text-slate-600 dark:text-slate-400"
             }`}
           >
@@ -161,7 +161,7 @@ function LoginForm() {
             onClick={() => setMode("otp")}
             className={`flex items-center justify-center gap-1.5 rounded-lg py-2 text-xs font-semibold cursor-pointer transition-colors ${
               mode === "otp"
-                ? "bg-white text-[#1746A2] shadow-xs dark:bg-slate-800 dark:text-white"
+                ? "bg-white text-[#9E0B22] shadow-xs dark:bg-slate-800 dark:text-white"
                 : "text-slate-600 dark:text-slate-400"
             }`}
           >
@@ -190,7 +190,7 @@ function LoginForm() {
                 <Label htmlFor="login-password">Password</Label>
                 <Link
                   href="/forgot-password"
-                  className="text-xs font-medium text-[#2563EB] hover:underline"
+                  className="text-xs font-medium text-[#9E0B22] hover:underline"
                 >
                   Forgot password?
                 </Link>
@@ -262,7 +262,7 @@ function LoginForm() {
 
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
           Don&apos;t have an INFOVERSE account?{" "}
-          <Link href="/register" className="font-semibold text-[#1746A2] hover:underline dark:text-blue-400">
+          <Link href="/register" className="font-semibold text-[#9E0B22] hover:underline dark:text-blue-400">
             Create an account
           </Link>
         </p>

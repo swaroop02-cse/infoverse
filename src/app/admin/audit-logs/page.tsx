@@ -20,10 +20,10 @@ export default async function AdminAuditLogsPage() {
         title="Immutable Audit Logs"
         description="Tracks administrative actions, status transitions, and affected records."
       />
-      <div className="overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white dark:border-slate-800 dark:bg-[#111b33]">
+      <div className="overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white dark:border-slate-800 dark:bg-[#1D1517]">
         <table className="w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+            <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
               <th className="p-4">Timestamp</th>
               <th className="p-4">Actor</th>
               <th className="p-4">Action</th>

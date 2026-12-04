@@ -123,7 +123,7 @@ export function ClaimsManager({
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 bg-[#F5F8FF] p-3 rounded-xl dark:bg-slate-900">
+            <p className="text-xs text-slate-600 dark:text-slate-300 bg-[#F6ECE9] p-3 rounded-xl dark:bg-slate-900">
               {claim.incident_description}
             </p>
 

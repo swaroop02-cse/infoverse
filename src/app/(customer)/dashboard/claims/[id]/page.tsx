@@ -45,7 +45,7 @@ export default async function CustomerClaimDetailPage({
       <div className="flex flex-wrap items-center justify-between gap-3 no-print">
         <Link
           href="/dashboard/claims"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E0B22] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Back to My Claims
@@ -55,7 +55,7 @@ export default async function CustomerClaimDetailPage({
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="font-mono text-sm font-bold text-[#1746A2] dark:text-blue-400">
+          <p className="font-mono text-sm font-bold text-[#9E0B22] dark:text-blue-400">
             {claim.claim_number}
           </p>
           <h1 className="text-2xl font-bold">{claim.claim_type}</h1>
@@ -97,7 +97,7 @@ export default async function CustomerClaimDetailPage({
         <Card>
           <CardHeader>
             <CardTitle className="text-base flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#6D5DFB]" />
+              <Clock className="h-4 w-4 text-[#00A86B]" />
               Status Timeline
             </CardTitle>
             <CardDescription>Timestamped audit trail of claim progression</CardDescription>
@@ -106,7 +106,7 @@ export default async function CustomerClaimDetailPage({
             {(history ?? []).map((entry) => (
               <div
                 key={entry.id}
-                className="border-l-2 border-[#2563EB] pl-3 py-1 text-xs space-y-0.5"
+                className="border-l-2 border-[#9E0B22] pl-3 py-1 text-xs space-y-0.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <StatusBadge status={entry.new_status} />
@@ -130,7 +130,7 @@ export default async function CustomerClaimDetailPage({
             (docs ?? []).map((doc) => (
               <div
                 key={doc.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dbe4f8] p-3 text-xs dark:border-slate-800"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EFE6E2] p-3 text-xs dark:border-slate-800"
               >
                 <div>
                   <p className="font-semibold">{doc.file_name}</p>

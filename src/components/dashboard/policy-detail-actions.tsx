@@ -131,7 +131,7 @@ export function PolicyDetailActions({
       {showServiceForm && (
         <form
           onSubmit={handleServiceRequest}
-          className="rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900"
+          className="rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] p-4 space-y-3 dark:border-slate-800 dark:bg-slate-900"
         >
           <Label htmlFor="svc-type">Authorized Policy Service Request ({policyNumber})</Label>
           <SelectNative

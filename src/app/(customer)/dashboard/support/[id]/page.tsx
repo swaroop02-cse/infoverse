@@ -36,7 +36,7 @@ export default async function CustomerTicketThreadPage({
     <div className="space-y-6">
       <Link
         href="/dashboard/support"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E0B22] hover:underline"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         Back to Support Tickets
@@ -58,10 +58,10 @@ export default async function CustomerTicketThreadPage({
           {(messages ?? []).map((msg) => (
             <div
               key={msg.id}
-              className="rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] p-3.5 text-sm dark:border-slate-800 dark:bg-slate-900"
+              className="rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] p-3.5 text-sm dark:border-slate-800 dark:bg-slate-900"
             >
               <div className="flex items-center justify-between text-xs text-slate-500 mb-1">
-                <span className="font-semibold text-[#1746A2] dark:text-blue-400">
+                <span className="font-semibold text-[#9E0B22] dark:text-blue-400">
                   {msg.sender_role || "USER"}
                 </span>
                 <span>{formatDateTime(msg.created_at)}</span>

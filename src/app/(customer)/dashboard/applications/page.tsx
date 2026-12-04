@@ -60,7 +60,7 @@ export default async function CustomerApplicationsPage() {
                     <StatusBadge status={app.status} />
                     {app.is_demo && <DemoDataBadge label="DEMO APPLICATION" />}
                   </div>
-                  <p className="text-base font-bold text-[#101D3A] dark:text-white">
+                  <p className="text-base font-bold text-[#1D1313] dark:text-white">
                     {(app.policy as { name?: string } | null)?.name ?? "Insurance Application"}
                   </p>
                   <p className="text-xs text-slate-500">

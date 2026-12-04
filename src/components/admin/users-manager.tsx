@@ -54,10 +54,10 @@ export function AdminUsersManager({
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white dark:border-slate-800 dark:bg-[#111b33]">
+    <div className="overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white dark:border-slate-800 dark:bg-[#1D1517]">
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
+          <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-900">
             <th className="p-4">User</th>
             <th className="p-4">Email</th>
             <th className="p-4">Current Status</th>

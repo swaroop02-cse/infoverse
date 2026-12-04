@@ -16,7 +16,7 @@ import {
 } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const COLORS = ["#1746A2", "#2563EB", "#6D5DFB", "#16A36A", "#F59E0B", "#DC2626", "#0EA5E9"];
+const COLORS = ["#9E0B22", "#9E0B22", "#00A86B", "#16A36A", "#F59E0B", "#DC2626", "#0EA5E9"];
 
 export function AdminOverviewCharts({
   applicationsByMonth,
@@ -40,11 +40,11 @@ export function AdminOverviewCharts({
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={applicationsByMonth}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#dbe4f8" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EFE6E2" />
               <XAxis dataKey="name" fontSize={12} />
               <YAxis allowDecimals={false} fontSize={12} />
               <Tooltip />
-              <Bar dataKey="count" fill="#1746A2" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#9E0B22" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -81,7 +81,7 @@ export function AdminOverviewCharts({
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={paymentTrends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#dbe4f8" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EFE6E2" />
               <XAxis dataKey="name" fontSize={12} />
               <YAxis fontSize={12} />
               <Tooltip />
@@ -98,11 +98,11 @@ export function AdminOverviewCharts({
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={claimsByStatus}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#dbe4f8" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EFE6E2" />
               <XAxis dataKey="name" fontSize={11} />
               <YAxis allowDecimals={false} fontSize={12} />
               <Tooltip />
-              <Bar dataKey="count" fill="#6D5DFB" radius={[6, 6, 0, 0]} />
+              <Bar dataKey="count" fill="#00A86B" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </CardContent>
@@ -115,11 +115,11 @@ export function AdminOverviewCharts({
         <CardContent className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={customerTrends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#dbe4f8" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#EFE6E2" />
               <XAxis dataKey="name" fontSize={12} />
               <YAxis allowDecimals={false} fontSize={12} />
               <Tooltip />
-              <Line type="monotone" dataKey="count" stroke="#2563EB" strokeWidth={2.5} />
+              <Line type="monotone" dataKey="count" stroke="#9E0B22" strokeWidth={2.5} />
             </LineChart>
           </ResponsiveContainer>
         </CardContent>

@@ -153,7 +153,7 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <label className="flex items-start gap-2.5 rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] p-3 text-xs text-slate-700 cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            <label className="flex items-start gap-2.5 rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] p-3 text-xs text-slate-700 cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={dpdpConsent}
@@ -162,11 +162,11 @@ export default function RegisterPage() {
               />
               <span>
                 I consent to INFOVERSE processing my personal details in accordance with the{" "}
-                <Link href="/privacy-policy" className="underline font-semibold text-[#1746A2] dark:text-blue-400">
+                <Link href="/privacy-policy" className="underline font-semibold text-[#9E0B22] dark:text-blue-400">
                   Privacy Policy (DPDP Act)
                 </Link>{" "}
                 and{" "}
-                <Link href="/terms" className="underline font-semibold text-[#1746A2] dark:text-blue-400">
+                <Link href="/terms" className="underline font-semibold text-[#9E0B22] dark:text-blue-400">
                   Terms &amp; Conditions
                 </Link>
                 .
@@ -182,7 +182,7 @@ export default function RegisterPage() {
 
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
           Already registered?{" "}
-          <Link href="/login" className="font-semibold text-[#1746A2] hover:underline dark:text-blue-400">
+          <Link href="/login" className="font-semibold text-[#9E0B22] hover:underline dark:text-blue-400">
             Sign in
           </Link>
         </p>

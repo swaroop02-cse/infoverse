@@ -91,7 +91,7 @@ export function SupportClient({
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Plus className="h-4 w-4 text-[#2563EB]" />
+            <Plus className="h-4 w-4 text-[#9E0B22]" />
             Create Support Ticket
           </CardTitle>
         </CardHeader>

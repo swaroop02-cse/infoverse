@@ -238,7 +238,7 @@ export function CompareWorkbench({
       label: "Premium & Frequency",
       render: (p) => (
         <div className="space-y-1">
-          <p className="font-bold text-[#1746A2] dark:text-blue-400">
+          <p className="font-bold text-[#9E0B22] dark:text-blue-400">
             {formatInr(p.annual_premium_inr)} / {p.payment_frequency}
           </p>
           {summary.lowestAnnualPremiumPolicyId === p.id && (
@@ -461,8 +461,8 @@ export function CompareWorkbench({
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-[#101D3A] dark:text-white flex items-center gap-2">
-              <GitCompareArrows className="h-5 w-5 text-[#6D5DFB]" />
+            <h2 className="text-xl font-bold text-[#1D1313] dark:text-white flex items-center gap-2">
+              <GitCompareArrows className="h-5 w-5 text-[#00A86B]" />
               Side-by-Side Comparison ({selectedPolicies.length}/4 Selected)
             </h2>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">
@@ -516,18 +516,18 @@ export function CompareWorkbench({
             {validation.reason}
           </AlertBox>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white shadow-sm dark:border-slate-800 dark:bg-[#111b33]">
+          <div className="overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white shadow-sm dark:border-slate-800 dark:bg-[#1D1517]">
             <table className="w-full min-w-[700px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] dark:border-slate-800 dark:bg-slate-900/70">
-                  <th className="w-48 p-4 font-semibold text-[#101D3A] dark:text-white">
+                <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] dark:border-slate-800 dark:bg-slate-900/70">
+                  <th className="w-48 p-4 font-semibold text-[#1D1313] dark:text-white">
                     Comparison Criteria
                   </th>
                   {selectedPolicies.map((p) => (
                     <th key={p.id} className="min-w-[210px] p-4 align-top">
                       <div className="space-y-2">
                         <DemoDataBadge label="DEMO PLAN" />
-                        <p className="text-base font-bold text-[#101D3A] dark:text-white">
+                        <p className="text-base font-bold text-[#1D1313] dark:text-white">
                           {p.name}
                         </p>
                         <div className="flex flex-wrap gap-1.5 no-print">
@@ -566,7 +566,7 @@ export function CompareWorkbench({
                           <span>{row.label}</span>
                           {isDiff && (
                             <span
-                              className="h-2 w-2 rounded-full bg-[#6D5DFB]"
+                              className="h-2 w-2 rounded-full bg-[#00A86B]"
                               title="Differs across compared plans"
                             />
                           )}
@@ -622,10 +622,10 @@ export function CompareWorkbench({
                   <CardTitle className="text-base">{policy.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
-                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F5F8FF] p-3 dark:bg-slate-900">
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F6ECE9] p-3 dark:bg-slate-900">
                     <div>
                       <p className="text-[11px] text-slate-500">Premium</p>
-                      <p className="text-sm font-bold text-[#1746A2] dark:text-blue-400">
+                      <p className="text-sm font-bold text-[#9E0B22] dark:text-blue-400">
                         {formatInr(policy.annual_premium_inr)}
                       </p>
                     </div>

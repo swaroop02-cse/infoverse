@@ -74,11 +74,11 @@ export function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#cbd8f3] bg-white/70 px-6 py-12 text-center dark:border-slate-800 dark:bg-slate-900/40">
       {icon && (
-        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#2563EB] dark:bg-blue-950/60 dark:text-blue-400">
+        <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-[#9E0B22] dark:bg-blue-950/60 dark:text-blue-400">
           {icon}
         </div>
       )}
-      <h3 className="text-base font-semibold text-[#101D3A] dark:text-white">{title}</h3>
+      <h3 className="text-base font-semibold text-[#1D1313] dark:text-white">{title}</h3>
       <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">
         {description}
       </p>

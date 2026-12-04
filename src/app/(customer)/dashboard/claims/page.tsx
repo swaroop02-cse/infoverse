@@ -58,7 +58,7 @@ export default async function CustomerClaimsPage() {
               <CardContent className="p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#1746A2] dark:text-blue-400">
+                    <span className="font-mono text-xs font-bold text-[#9E0B22] dark:text-blue-400">
                       {claim.claim_number}
                     </span>
                     <StatusBadge status={claim.status} />

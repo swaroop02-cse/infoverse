@@ -332,7 +332,7 @@ export function ClaimSubmissionForm({
 
             <div>
               <Label htmlFor="claim-files" className="flex items-center gap-2">
-                <FileUp className="h-4 w-4 text-[#2563EB]" />
+                <FileUp className="h-4 w-4 text-[#9E0B22]" />
                 Supporting Documents (PDF, JPEG, PNG, WebP — Max 10 MB each)
               </Label>
               <Input
@@ -378,7 +378,7 @@ export function ClaimSubmissionForm({
             activeChecklist.map((item) => (
               <div
                 key={item.id}
-                className="flex items-start gap-2 rounded-xl bg-[#F5F8FF] p-3 text-xs dark:bg-slate-900"
+                className="flex items-start gap-2 rounded-xl bg-[#F6ECE9] p-3 text-xs dark:bg-slate-900"
               >
                 <CheckCircle2 className="h-4 w-4 text-[#16A36A] shrink-0 mt-0.5" />
                 <div>

@@ -19,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#F5F8FF] text-[#101D3A] dark:bg-[#0b1224] dark:text-slate-100">
+      <body className="min-h-full flex flex-col bg-[#F6ECE9] text-[#1D1313] dark:bg-[#140E10] dark:text-slate-100">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

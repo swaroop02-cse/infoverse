@@ -23,7 +23,7 @@ export function HomeSearchBar() {
   return (
     <form
       onSubmit={onSubmit}
-      className="mx-auto flex w-full max-w-4xl flex-col gap-3 rounded-2xl border border-[#dbe4f8] bg-white p-3 shadow-lg sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#111b33]"
+      className="mx-auto flex w-full max-w-4xl flex-col gap-3 rounded-2xl border border-[#EFE6E2] bg-white p-3 shadow-lg sm:flex-row sm:items-center dark:border-slate-800 dark:bg-[#1D1517]"
     >
       <div className="sm:w-52 shrink-0">
         <SelectNative

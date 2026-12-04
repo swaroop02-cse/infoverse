@@ -42,7 +42,7 @@ export async function CategoryPageView({
   return (
     <div className="space-y-16 pb-20">
       {/* 1. Hero Section */}
-      <section className="border-b border-[#dbe4f8] bg-gradient-to-b from-white to-[#EEF4FF] py-12 sm:py-16 dark:border-slate-800 dark:from-[#0b1224] dark:to-[#111b33]">
+      <section className="border-b border-[#EFE6E2] bg-gradient-to-b from-white to-[#EEF4FF] py-12 sm:py-16 dark:border-slate-800 dark:from-[#140E10] dark:to-[#1D1517]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7 space-y-5">
@@ -50,7 +50,7 @@ export async function CategoryPageView({
                 <Badge variant="default">Insurance Category</Badge>
                 <Badge variant="purple">{products.length} Product Guides</Badge>
               </div>
-              <h1 className="text-3xl font-bold tracking-tight text-[#101D3A] sm:text-4xl dark:text-white">
+              <h1 className="text-3xl font-bold tracking-tight text-[#1D1313] sm:text-4xl dark:text-white">
                 {category.name}
               </h1>
               <p className="text-base text-slate-600 sm:text-lg leading-relaxed dark:text-slate-300">
@@ -78,7 +78,7 @@ export async function CategoryPageView({
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#dbe4f8] bg-white p-3 shadow-md dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-2xl border border-[#EFE6E2] bg-white p-3 shadow-md dark:border-slate-800 dark:bg-slate-900">
                 <SafeImage
                   src={category.heroImage}
                   alt={category.heroImageAlt}
@@ -124,7 +124,7 @@ export async function CategoryPageView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+                <ShieldCheck className="h-5 w-5 text-[#9E0B22]" />
                 Typical Coverage Scope
               </CardTitle>
             </CardHeader>
@@ -132,7 +132,7 @@ export async function CategoryPageView({
               <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
                 {category.coverageScope.map((c, i) => (
                   <li key={i} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9E0B22]" />
                     <span>{c}</span>
                   </li>
                 ))}
@@ -143,7 +143,7 @@ export async function CategoryPageView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <FileText className="h-5 w-5 text-[#1746A2]" />
+                <FileText className="h-5 w-5 text-[#9E0B22]" />
                 General Eligibility
               </CardTitle>
             </CardHeader>
@@ -182,7 +182,7 @@ export async function CategoryPageView({
         />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((prod) => (
-            <Card key={prod.slug} className="flex flex-col justify-between hover:border-[#2563EB] transition-colors">
+            <Card key={prod.slug} className="flex flex-col justify-between hover:border-[#9E0B22] transition-colors">
               <CardHeader>
                 <CardTitle className="text-base">{prod.name}</CardTitle>
                 <CardDescription className="leading-relaxed">
@@ -239,10 +239,10 @@ export async function CategoryPageView({
             {category.documentChecklist.map((doc) => (
               <div
                 key={doc.name}
-                className="flex items-start justify-between gap-3 rounded-xl border border-[#dbe4f8] bg-[#F5F8FF]/60 p-3.5 dark:border-slate-800 dark:bg-slate-900/50"
+                className="flex items-start justify-between gap-3 rounded-xl border border-[#EFE6E2] bg-[#F6ECE9]/60 p-3.5 dark:border-slate-800 dark:bg-slate-900/50"
               >
                 <div>
-                  <p className="text-sm font-semibold text-[#101D3A] dark:text-white">
+                  <p className="text-sm font-semibold text-[#1D1313] dark:text-white">
                     {doc.name}
                   </p>
                   <p className="text-xs text-slate-600 dark:text-slate-400 mt-0.5">

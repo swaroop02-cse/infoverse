@@ -99,7 +99,7 @@ export default async function AdminOverviewPage() {
               <CardDescription className="text-xs font-medium">{k.label}</CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="text-xl sm:text-2xl font-bold text-[#101D3A] dark:text-white">
+              <p className="text-xl sm:text-2xl font-bold text-[#1D1313] dark:text-white">
                 {k.value}
               </p>
             </CardContent>

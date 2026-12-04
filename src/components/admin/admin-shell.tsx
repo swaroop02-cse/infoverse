@@ -111,7 +111,7 @@ export function AdminShell({
                 className={cn(
                   "flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium transition-colors",
                   active
-                    ? "bg-[#101D3A] text-white dark:bg-blue-600"
+                    ? "bg-[#1D1313] text-white dark:bg-blue-600"
                     : "text-slate-700 hover:bg-[#EAF0FF] dark:text-slate-300 dark:hover:bg-slate-800"
                 )}
               >
@@ -123,7 +123,7 @@ export function AdminShell({
         </nav>
       </div>
 
-      <div className="space-y-2 border-t border-[#dbe4f8] pt-3 dark:border-slate-800">
+      <div className="space-y-2 border-t border-[#EFE6E2] pt-3 dark:border-slate-800">
         <Button asChild variant="outline" size="sm" className="w-full justify-start">
           <Link href="/dashboard">Customer View</Link>
         </Button>
@@ -140,22 +140,22 @@ export function AdminShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-[#F5F8FF] dark:bg-[#0b1224]">
-      <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-[#dbe4f8] bg-white p-4 dark:border-slate-800 dark:bg-[#111b33]">
+    <div className="min-h-screen flex bg-[#F6ECE9] dark:bg-[#140E10]">
+      <aside className="hidden lg:flex w-64 shrink-0 flex-col border-r border-[#EFE6E2] bg-white p-4 dark:border-slate-800 dark:bg-[#1D1517]">
         {sidebarBody}
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div className="fixed inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-[#111b33]">
+          <aside className="relative z-10 flex w-72 flex-col bg-white p-4 shadow-2xl dark:bg-[#1D1517]">
             {sidebarBody}
           </aside>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#dbe4f8] bg-white/95 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-[#111b33]/95 no-print">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#EFE6E2] bg-white/95 px-4 backdrop-blur sm:px-6 dark:border-slate-800 dark:bg-[#1D1517]/95 no-print">
           <div className="flex items-center gap-3">
             <Button
               type="button"

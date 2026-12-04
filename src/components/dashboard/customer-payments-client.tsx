@@ -60,10 +60,10 @@ export function CustomerPaymentsClient({
 
   return (
     <div className="space-y-6">
-      <div className="overflow-x-auto rounded-2xl border border-[#dbe4f8] bg-white shadow-xs dark:border-slate-800 dark:bg-[#111b33]">
+      <div className="overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white shadow-xs dark:border-slate-800 dark:bg-[#1D1517]">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-[#dbe4f8] bg-[#F5F8FF] text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
+            <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
               <th className="p-4">Payment ID / Receipt</th>
               <th className="p-4">UPI Method</th>
               <th className="p-4">UTR Reference</th>
@@ -117,7 +117,7 @@ export function CustomerPaymentsClient({
       </div>
 
       {selectedPayment && (
-        <Card className="border-[#2563EB]">
+        <Card className="border-[#9E0B22]">
           <CardHeader>
             <CardTitle className="text-base">
               Request Refund for {selectedPayment.payment_code || selectedPayment.receipt_number}
@@ -167,7 +167,7 @@ export function CustomerPaymentsClient({
             {refundRequests.map((ref) => (
               <div
                 key={ref.id}
-                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dbe4f8] p-3 text-xs dark:border-slate-800"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#EFE6E2] p-3 text-xs dark:border-slate-800"
               >
                 <div>
                   <p className="font-mono font-bold">{ref.refund_code}</p>

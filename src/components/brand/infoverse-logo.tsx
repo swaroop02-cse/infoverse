@@ -119,11 +119,11 @@ export function SectionHeader({
     >
       <div className="space-y-2 max-w-2xl">
         {eyebrow && (
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#9E0B22] dark:text-blue-400">
             {eyebrow}
           </p>
         )}
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#101D3A] dark:text-white">
+        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1D1313] dark:text-white">
           {title}
         </h2>
         {description && (

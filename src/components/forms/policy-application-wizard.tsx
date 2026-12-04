@@ -193,10 +193,10 @@ export function PolicyApplicationWizard({
             key={label}
             className={`rounded-xl px-3 py-1.5 text-xs font-semibold ${
               step === idx + 1
-                ? "bg-[#1746A2] text-white"
+                ? "bg-[#9E0B22] text-white"
                 : step > idx + 1
                 ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
-                : "bg-white border border-[#dbe4f8] text-slate-500 dark:bg-[#111b33] dark:border-slate-800"
+                : "bg-white border border-[#EFE6E2] text-slate-500 dark:bg-[#1D1517] dark:border-slate-800"
             }`}
           >
             {label}
@@ -230,7 +230,7 @@ export function PolicyApplicationWizard({
             </div>
 
             {selectedPolicy && (
-              <div className="rounded-xl border border-[#dbe4f8] bg-[#F5F8FF] p-4 space-y-2 text-sm dark:border-slate-800 dark:bg-slate-900">
+              <div className="rounded-xl border border-[#EFE6E2] bg-[#F6ECE9] p-4 space-y-2 text-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold">{selectedPolicy.name}</span>
                   {selectedPolicy.is_demo && <DemoDataBadge label="DEMO DATA" />}
@@ -354,7 +354,7 @@ export function PolicyApplicationWizard({
                   {selectedPolicy.addons_available.map((addon) => (
                     <label
                       key={addon}
-                      className="flex items-center gap-2 rounded-lg border border-[#dbe4f8] px-3 py-1.5 text-xs cursor-pointer dark:border-slate-800"
+                      className="flex items-center gap-2 rounded-lg border border-[#EFE6E2] px-3 py-1.5 text-xs cursor-pointer dark:border-slate-800"
                     >
                       <input
                         type="checkbox"
@@ -386,7 +386,7 @@ export function PolicyApplicationWizard({
             <CardTitle>Steps 4–6: Review Eligibility, Benefits, Exclusions &amp; Confirm</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
-            <div className="rounded-xl bg-[#F5F8FF] p-4 space-y-2 dark:bg-slate-900">
+            <div className="rounded-xl bg-[#F6ECE9] p-4 space-y-2 dark:bg-slate-900">
               <p><strong>Selected Plan:</strong> {selectedPolicy.name}</p>
               <p><strong>Quoted Premium:</strong> {formatInr(selectedPolicy.annual_premium_inr)} ({selectedPolicy.payment_frequency})</p>
               <p><strong>Sum Insured:</strong> {formatInrCompact(selectedPolicy.sum_insured_inr)}</p>
@@ -401,7 +401,7 @@ export function PolicyApplicationWizard({
               only after verified insurer processing and issuance confirmation.
             </AlertBox>
 
-            <label className="flex items-start gap-2.5 rounded-xl border border-[#dbe4f8] p-3 text-xs cursor-pointer dark:border-slate-800">
+            <label className="flex items-start gap-2.5 rounded-xl border border-[#EFE6E2] p-3 text-xs cursor-pointer dark:border-slate-800">
               <input
                 type="checkbox"
                 checked={termsAccepted}
@@ -426,10 +426,10 @@ export function PolicyApplicationWizard({
       )}
 
       {step === 5 && paymentOrder && applicationRecord && (
-        <Card className="border-[#2563EB]">
+        <Card className="border-[#9E0B22]">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <CreditCard className="h-5 w-5 text-[#2563EB]" />
+              <CreditCard className="h-5 w-5 text-[#9E0B22]" />
               Steps 7–8: Direct UPI Payment &amp; UTR Submission
             </CardTitle>
             <CardDescription>

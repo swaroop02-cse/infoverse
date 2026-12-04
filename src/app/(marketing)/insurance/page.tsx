@@ -34,7 +34,7 @@ export default function InsuranceDirectoryPage() {
           <Link
             key={cat.slug}
             href={`/${cat.routeSlug}`}
-            className="rounded-xl border border-[#dbe4f8] bg-white px-3 py-3 text-center text-xs font-semibold text-[#101D3A] hover:border-[#2563EB] hover:text-[#1746A2] transition-colors dark:border-slate-800 dark:bg-[#111b33] dark:text-slate-100"
+            className="rounded-xl border border-[#EFE6E2] bg-white px-3 py-3 text-center text-xs font-semibold text-[#1D1313] hover:border-[#9E0B22] hover:text-[#9E0B22] transition-colors dark:border-slate-800 dark:bg-[#1D1517] dark:text-slate-100"
           >
             {cat.shortName}
           </Link>

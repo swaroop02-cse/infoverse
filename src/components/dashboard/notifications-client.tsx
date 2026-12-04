@@ -72,14 +72,14 @@ export function NotificationsClient({
         />
       ) : (
         notifications.map((n) => (
-          <Card key={n.id} className={n.is_read ? "opacity-80" : "border-[#2563EB]"}>
+          <Card key={n.id} className={n.is_read ? "opacity-80" : "border-[#9E0B22]"}>
             <CardContent className="p-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <Badge variant={n.is_read ? "secondary" : "default"}>
                     {humanizeEnum(n.type)}
                   </Badge>
-                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#2563EB]" />}
+                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#9E0B22]" />}
                   <span className="text-xs text-slate-400">{formatDateTime(n.created_at)}</span>
                 </div>
                 <p className="text-sm font-bold">{n.title}</p>

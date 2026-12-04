@@ -109,10 +109,10 @@ export function AdminSupportManager({
             </div>
 
             {t.messages.length > 0 && (
-              <div className="space-y-2 rounded-xl bg-[#F5F8FF] p-3 text-xs dark:bg-slate-900">
+              <div className="space-y-2 rounded-xl bg-[#F6ECE9] p-3 text-xs dark:bg-slate-900">
                 {t.messages.map((m) => (
                   <div key={m.id}>
-                    <span className="font-semibold text-[#1746A2] dark:text-blue-400">
+                    <span className="font-semibold text-[#9E0B22] dark:text-blue-400">
                       {m.sender_role || "CUSTOMER"}:
                     </span>{" "}
                     {m.message}

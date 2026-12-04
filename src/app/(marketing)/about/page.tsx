@@ -27,7 +27,7 @@ export default function AboutPage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <Scale className="h-6 w-6 text-[#1746A2] mb-2" />
+            <Scale className="h-6 w-6 text-[#9E0B22] mb-2" />
             <CardTitle className="text-lg">Unbiased Policy Literacy</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -36,7 +36,7 @@ export default function AboutPage() {
         </Card>
         <Card>
           <CardHeader>
-            <Lock className="h-6 w-6 text-[#6D5DFB] mb-2" />
+            <Lock className="h-6 w-6 text-[#00A86B] mb-2" />
             <CardTitle className="text-lg">DPDP-Aligned Private Vault</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">

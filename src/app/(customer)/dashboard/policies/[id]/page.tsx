@@ -1,175 +1,169 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Eye, FilePlus2, ShieldCheck } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
-import { AlertBox } from "@/components/ui/feedback";
-import { PolicyDetailActions } from "@/components/dashboard/policy-detail-actions";
+import { EmptyState } from "@/components/ui/feedback";
+import { SectionHeader } from "@/components/brand/infoverse-logo";
 import { getAuthenticatedProfile } from "@/lib/supabase/server";
 import { formatDate, formatInr, formatInrCompact } from "@/lib/utils";
 
-export default async function CustomerPolicyDetailPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
+export default async function CustomerPoliciesPage() {
   const { supabase, user } = await getAuthenticatedProfile();
   if (!supabase || !user) return null;
 
-  const { data: policy } = await supabase
+  const { data: policies } = await supabase
     .from("user_policies")
-    .select("*, policy:policy_id(*), provider:provider_id(*), category:category_id(*)")
-    .eq("id", id)
+    .select("*, policy:policy_id(name), provider:provider_id(name), category:category_id(name)")
     .eq("user_id", user.id)
-    .single();
+    .order("created_at", { ascending: false });
 
-  if (!policy) notFound();
-
-  const { data: relatedPayments } = await supabase
-    .from("payments")
-    .select("*")
-    .eq("user_id", user.id)
-    .or(`user_policy_id.eq.${policy.id},application_id.eq.${policy.application_id ?? "00000000-0000-0000-0000-000000000000"}`);
-
-  const basePlan = policy.policy as {
-    name?: string;
-    plan_code?: string;
-    waiting_period_text?: string;
-    deductible_text?: string;
-    copayment_text?: string;
-    claim_process_summary?: string;
-    important_terms?: string;
-  } | null;
+  const list = policies ?? [];
 
   return (
     <div className="space-y-6">
-      <Link
-        href="/dashboard/policies"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline no-print"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" />
-        Back to My Policies
-      </Link>
-
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <StatusBadge status={policy.status} />
-          </div>
-          <h1 className="text-2xl font-bold text-[#101D3A] dark:text-white">
-            {basePlan?.name ?? "Insurance Policy"}
-          </h1>
-          <p className="text-sm text-slate-500 font-mono">
-            Infoverse ID: {policy.infoverse_policy_id || "Pending"} • Insurer Policy No: {policy.policy_number}
-          </p>
-        </div>
-        <div className="flex gap-2 no-print">
-          {policy.status === "ACTIVE" && (
-            <Button asChild size="sm">
-              <Link href={`/dashboard/claims/new?policyId=${policy.id}`}>File a Claim</Link>
-            </Button>
-          )}
-          <Button asChild variant="outline" size="sm">
-            <Link href="/dashboard/renewals">Manage Renewal</Link>
+      <SectionHeader
+        eyebrow="Policy Portfolio"
+        title="My Policies"
+        description="View active, pending provider confirmation, expired, and cancelled insurance policies linked to your account."
+        actions={
+          <Button asChild size="sm">
+            <Link href="/dashboard/applications/new">
+              <FilePlus2 className="h-4 w-4" />
+              New Application
+            </Link>
           </Button>
-        </div>
-      </div>
-
-      {policy.cancellation_requested && (
-        <AlertBox variant="warning" title="Cancellation Request Pending">
-          Reason submitted: {policy.cancellation_reason}
-        </AlertBox>
-      )}
-
-      <PolicyDetailActions
-        policyId={policy.id}
-        policyNumber={policy.policy_number}
-        cancellationRequested={policy.cancellation_requested}
-        status={policy.status}
+        }
       />
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Policy Schedule Summary</CardTitle>
-            <CardDescription>
-              Provider: {(policy.provider as { name?: string } | null)?.name}
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-2.5 text-sm">
-            <div className="flex justify-between">
-              <span className="text-slate-500">Category</span>
-              <span className="font-medium">{(policy.category as { name?: string } | null)?.name}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Sum Insured / Coverage</span>
-              <span className="font-bold">{formatInrCompact(policy.coverage_inr)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Annual Premium</span>
-              <span className="font-bold">{formatInr(policy.premium_inr)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Start Date</span>
-              <span>{formatDate(policy.start_date)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Expiry Date</span>
-              <span>{formatDate(policy.expiry_date)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-slate-500">Insurer Confirmation Ref</span>
-              <span className="font-mono text-xs">{policy.insurer_confirmation_ref || "Awaiting Insurer"}</span>
-            </div>
-          </CardContent>
-        </Card>
+      {list.length === 0 ? (
+        <EmptyState
+          icon={<ShieldCheck className="h-6 w-6" />}
+          title="No Policies Found"
+          description="You do not have any policy records yet. Explore sample plans and submit an application to get started."
+          action={
+            <Button asChild>
+              <Link href="/dashboard/explore">Explore Insurance Plans</Link>
+            </Button>
+          }
+        />
+      ) : (
+        <>
+          {/* Desktop Data Table */}
+          <div className="hidden md:block overflow-x-auto rounded-2xl border border-[#EFE6E2] bg-white shadow-xs dark:border-slate-800 dark:bg-[#1D1517]">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-[#EFE6E2] bg-[#F6ECE9] text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-900/70">
+                  <th className="p-4">Policy Number / ID</th>
+                  <th className="p-4">Provider &amp; Plan</th>
+                  <th className="p-4">Category</th>
+                  <th className="p-4">Term Dates</th>
+                  <th className="p-4">Premium</th>
+                  <th className="p-4">Coverage</th>
+                  <th className="p-4">Status</th>
+                  <th className="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {list.map((pol) => (
+                  <tr
+                    key={pol.id}
+                    className="border-b border-slate-100 last:border-0 dark:border-slate-800/80"
+                  >
+                    <td className="p-4 font-mono text-xs">
+                      <p className="font-semibold text-[#1D1313] dark:text-white">
+                        {pol.policy_number}
+                      </p>
+                      <p className="text-[11px] text-slate-400">{pol.id.slice(0, 8)}…</p>
+                    </td>
+                    <td className="p-4">
+                      <p className="font-semibold">
+                        {(pol.policy as { name?: string } | null)?.name ?? "Policy"}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {(pol.provider as { name?: string } | null)?.name}
+                      </p>
+                    </td>
+                    <td className="p-4 text-xs">
+                      {(pol.category as { name?: string } | null)?.name ?? "Insurance"}
+                    </td>
+                    <td className="p-4 text-xs text-slate-600 dark:text-slate-300">
+                      <p>Start: {formatDate(pol.start_date)}</p>
+                      <p>Expiry: {formatDate(pol.expiry_date)}</p>
+                    </td>
+                    <td className="p-4 font-semibold">{formatInr(pol.premium_inr)}</td>
+                    <td className="p-4 font-semibold">{formatInrCompact(pol.coverage_inr)}</td>
+                    <td className="p-4">
+                      <StatusBadge status={pol.status} />
+                    </td>
+                    <td className="p-4 text-right">
+                      <div className="flex justify-end gap-1.5">
+                        <Button asChild size="sm" variant="outline">
+                          <Link href={`/dashboard/policies/${pol.id}`}>
+                            <Eye className="h-3.5 w-3.5" />
+                            View
+                          </Link>
+                        </Button>
+                        {pol.status === "ACTIVE" && (
+                          <Button asChild size="sm" variant="secondary">
+                            <Link href={`/dashboard/claims/new?policyId=${pol.id}`}>Claim</Link>
+                          </Button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Key Terms &amp; Claim Guide</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-            <p><strong>Waiting Periods:</strong> {basePlan?.waiting_period_text || "Not available"}</p>
-            <p><strong>Deductible:</strong> {basePlan?.deductible_text || "Not available"}</p>
-            <p><strong>Co-payment:</strong> {basePlan?.copayment_text || "Not available"}</p>
-            <p><strong>Claim Procedure:</strong> {basePlan?.claim_process_summary || "Not available"}</p>
-            <p><strong>Conditions:</strong> {basePlan?.important_terms || "Not available"}</p>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Linked Payment Transactions</CardTitle>
-        </CardHeader>
-        <CardContent>
-          {(relatedPayments ?? []).length === 0 ? (
-            <p className="text-xs text-slate-500">No payments recorded yet.</p>
-          ) : (
-            <div className="space-y-2">
-              {(relatedPayments ?? []).map((pay) => (
-                <div
-                  key={pay.id}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#dbe4f8] p-3 text-xs dark:border-slate-800"
-                >
-                  <div>
-                    <p className="font-mono font-semibold">{pay.receipt_number}</p>
-                    <p className="text-slate-500">
-                      Gateway: {pay.gateway} • Paid: {formatDate(pay.paid_at)}
-                    </p>
+          {/* Mobile Cards */}
+          <div className="grid grid-cols-1 gap-4 md:hidden">
+            {list.map((pol) => (
+              <Card key={pol.id}>
+                <CardContent className="p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-mono text-slate-500">{pol.policy_number}</p>
+                      <p className="font-bold text-base">
+                        {(pol.policy as { name?: string } | null)?.name}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {(pol.provider as { name?: string } | null)?.name}
+                      </p>
+                    </div>
+                    <StatusBadge status={pol.status} />
                   </div>
-                  <div className="flex items-center gap-3">
-                    <span className="font-bold">{formatInr(pay.amount_inr)}</span>
-                    <StatusBadge status={pay.status} />
+                  <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#F6ECE9] p-3 text-xs dark:bg-slate-900">
+                    <div>
+                      <span className="text-slate-500">Premium:</span>{" "}
+                      <strong>{formatInr(pol.premium_inr)}</strong>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Cover:</span>{" "}
+                      <strong>{formatInrCompact(pol.coverage_inr)}</strong>
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Start:</span> {formatDate(pol.start_date)}
+                    </div>
+                    <div>
+                      <span className="text-slate-500">Expiry:</span> {formatDate(pol.expiry_date)}
+                    </div>
                   </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
+                  <div className="flex gap-2">
+                    <Button asChild size="sm" variant="outline" className="flex-1">
+                      <Link href={`/dashboard/policies/${pol.id}`}>View Policy</Link>
+                    </Button>
+                    <Button asChild size="sm" className="flex-1">
+                      <Link href="/dashboard/renewals">Renewals</Link>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }

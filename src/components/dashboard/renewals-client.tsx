@@ -118,7 +118,7 @@ export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
               </div>
 
               <div className="flex items-center gap-3">
-                <p className="text-base font-bold text-[#1746A2] dark:text-blue-400">
+                <p className="text-base font-bold text-[#9E0B22] dark:text-blue-400">
                   {formatInr(r.renewal_premium_inr)}
                 </p>
                 {canPay && (
@@ -135,7 +135,7 @@ export function RenewalsClient({ renewals }: { renewals: RenewalRow[] }) {
               </div>
             </CardContent>
             {pendingUpiOrder?.renewalId === r.id && (
-              <div className="border-t border-[#dbe4f8] p-4 dark:border-slate-800">
+              <div className="border-t border-[#EFE6E2] p-4 dark:border-slate-800">
                 <DirectUpiCheckout
                   order={pendingUpiOrder.order}
                   referenceLabel={`Renewal ${pendingUpiOrder.renewalNumber}`}

@@ -42,7 +42,7 @@ export default async function ContactPage({
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <Mail className="h-4 w-4 text-[#2563EB]" />
+                <Mail className="h-4 w-4 text-[#9E0B22]" />
                 Support & Grievance Channels
               </CardTitle>
             </CardHeader>
@@ -77,7 +77,7 @@ export default async function ContactPage({
           <Card>
             <CardHeader>
               <CardTitle className="text-base flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-[#6D5DFB]" />
+                <ShieldCheck className="h-4 w-4 text-[#00A86B]" />
                 DPDP Data Requests
               </CardTitle>
             </CardHeader>

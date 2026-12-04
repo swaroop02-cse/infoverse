@@ -38,7 +38,7 @@ export default async function SavedQuotesPage() {
 
       <section className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#101D3A] dark:text-white">
+          <h2 className="text-lg font-bold text-[#1D1313] dark:text-white">
             Calculator Estimates ({quoteList.length})
           </h2>
           <Button asChild size="sm" variant="outline">
@@ -63,7 +63,7 @@ export default async function SavedQuotesPage() {
                   <CardTitle className="text-base">{q.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1.5 text-xs">
-                  <p className="text-base font-bold text-[#1746A2] dark:text-blue-400">
+                  <p className="text-base font-bold text-[#9E0B22] dark:text-blue-400">
                     {formatInr(q.estimated_premium_inr)} / year (Illustrative)
                   </p>
                   {q.assumptions && <p className="text-slate-600 dark:text-slate-400">{q.assumptions}</p>}
@@ -76,7 +76,7 @@ export default async function SavedQuotesPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-lg font-bold text-[#101D3A] dark:text-white">
+        <h2 className="text-lg font-bold text-[#1D1313] dark:text-white">
           Shortlisted Plans ({shortlistRows.length})
         </h2>
         {shortlistRows.length === 0 ? (

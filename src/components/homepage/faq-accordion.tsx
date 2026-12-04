@@ -18,18 +18,18 @@ export function FaqAccordion({
         return (
           <div
             key={idx}
-            className="rounded-xl border border-[#dbe4f8] bg-white dark:border-slate-800 dark:bg-[#111b33]"
+            className="rounded-xl border border-[#EFE6E2] bg-white dark:border-slate-800 dark:bg-[#1D1517]"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-[#101D3A] dark:text-white cursor-pointer"
+              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-[#1D1313] dark:text-white cursor-pointer"
             >
               <span className="text-sm sm:text-base">{item.question}</span>
               <ChevronDown
                 className={cn(
-                  "h-4 w-4 shrink-0 text-[#2563EB] transition-transform",
+                  "h-4 w-4 shrink-0 text-[#9E0B22] transition-transform",
                   isOpen && "rotate-180"
                 )}
               />

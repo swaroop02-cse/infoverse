@@ -37,11 +37,11 @@ export async function ProductDetailView({
   return (
     <div className="space-y-12 pb-20">
       {/* 1. Product Hero Section */}
-      <section className="border-b border-[#dbe4f8] bg-gradient-to-b from-white to-[#EEF4FF] py-10 sm:py-14 dark:border-slate-800 dark:from-[#0b1224] dark:to-[#111b33]">
+      <section className="border-b border-[#EFE6E2] bg-gradient-to-b from-white to-[#EEF4FF] py-10 sm:py-14 dark:border-slate-800 dark:from-[#140E10] dark:to-[#1D1517]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             href={product.categoryRoute}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:underline mb-5"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E0B22] hover:underline mb-5"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to {product.categorySlug.toUpperCase()} Category
@@ -53,7 +53,7 @@ export async function ProductDetailView({
                 <Badge variant="default">{product.categorySlug.toUpperCase()} PRODUCT GUIDE</Badge>
                 <Badge variant="purple">19-Point Transparency Sheet</Badge>
               </div>
-              <h1 className="text-3xl font-bold tracking-tight text-[#101D3A] sm:text-4xl dark:text-white">
+              <h1 className="text-3xl font-bold tracking-tight text-[#1D1313] sm:text-4xl dark:text-white">
                 {product.name}
               </h1>
               <p className="text-base text-slate-600 sm:text-lg leading-relaxed dark:text-slate-300">
@@ -83,7 +83,7 @@ export async function ProductDetailView({
               </div>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-2xl border border-[#dbe4f8] bg-white p-3 shadow-md dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-2xl border border-[#EFE6E2] bg-white p-3 shadow-md dark:border-slate-800 dark:bg-slate-900">
                 <SafeImage
                   src={product.heroImage}
                   alt={product.heroImageAlt}
@@ -111,7 +111,7 @@ export async function ProductDetailView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <ShieldCheck className="h-5 w-5 text-[#2563EB]" />
+                <ShieldCheck className="h-5 w-5 text-[#9E0B22]" />
                 What This Insurance Covers
               </CardTitle>
             </CardHeader>
@@ -130,7 +130,7 @@ export async function ProductDetailView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <Users className="h-5 w-5 text-[#6D5DFB]" />
+                <Users className="h-5 w-5 text-[#00A86B]" />
                 Who Should Consider {product.name}
               </CardTitle>
             </CardHeader>
@@ -138,7 +138,7 @@ export async function ProductDetailView({
               <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-300">
                 {product.whoShouldConsider.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#6D5DFB]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00A86B]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -247,7 +247,7 @@ export async function ProductDetailView({
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
-                <FileCheck2 className="h-4 w-4 text-[#2563EB]" />
+                <FileCheck2 className="h-4 w-4 text-[#9E0B22]" />
                 Required Documents
               </CardTitle>
             </CardHeader>
@@ -255,7 +255,7 @@ export async function ProductDetailView({
               <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
                 {product.requiredDocuments.map((doc) => (
                   <li key={doc} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#2563EB]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#9E0B22]" />
                     <span>{doc}</span>
                   </li>
                 ))}
@@ -314,7 +314,7 @@ export async function ProductDetailView({
 
         {/* 15. Product FAQs */}
         <section className="max-w-4xl space-y-4">
-          <h2 className="text-xl font-bold text-[#101D3A] dark:text-white">
+          <h2 className="text-xl font-bold text-[#1D1313] dark:text-white">
             Frequently Asked Questions — {product.name}
           </h2>
           <FaqAccordion items={product.faqs} />
@@ -323,7 +323,7 @@ export async function ProductDetailView({
         {/* 16. Related Insurance Products */}
         {relatedProducts.length > 0 && (
           <section className="space-y-4">
-            <h2 className="text-xl font-bold text-[#101D3A] dark:text-white">
+            <h2 className="text-xl font-bold text-[#1D1313] dark:text-white">
               Related Insurance Products
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -26,7 +26,7 @@ export function PolicyCard({ policy }: { policy: InsurancePolicy }) {
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
             {policy.provider?.name ?? "Insurance Provider"}
           </p>
-          <CardTitle className="mt-1 text-lg text-[#101D3A] dark:text-white">
+          <CardTitle className="mt-1 text-lg text-[#1D1313] dark:text-white">
             {policy.name}
           </CardTitle>
           {policy.tagline && (
@@ -37,12 +37,12 @@ export function PolicyCard({ policy }: { policy: InsurancePolicy }) {
         </CardHeader>
 
         <CardContent className="space-y-4">
-          <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#F5F8FF] p-3 dark:bg-slate-900/70">
+          <div className="grid grid-cols-2 gap-3 rounded-xl bg-[#F6ECE9] p-3 dark:bg-slate-900/70">
             <div>
               <p className="text-[11px] uppercase tracking-wider text-slate-500">
                 Est. Premium
               </p>
-              <p className="text-base font-bold text-[#1746A2] dark:text-blue-400">
+              <p className="text-base font-bold text-[#9E0B22] dark:text-blue-400">
                 {formatInr(policy.annual_premium_inr)}
                 <span className="text-[11px] font-normal text-slate-500">
                   /{policy.payment_frequency === "Annual" ? "yr" : policy.payment_frequency}
@@ -53,7 +53,7 @@ export function PolicyCard({ policy }: { policy: InsurancePolicy }) {
               <p className="text-[11px] uppercase tracking-wider text-slate-500">
                 Coverage
               </p>
-              <p className="text-base font-bold text-[#101D3A] dark:text-white">
+              <p className="text-base font-bold text-[#1D1313] dark:text-white">
                 {formatInrCompact(policy.sum_insured_inr)}
               </p>
             </div>

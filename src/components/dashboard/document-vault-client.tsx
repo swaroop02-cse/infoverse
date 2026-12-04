@@ -32,12 +32,14 @@ export function DocumentVaultClient({
   userId,
   initialDocs,
   policies,
+  applications = [],
   claims,
 }: {
   userId: string;
   initialDocs: DocumentRecord[];
-  policies: Array<{ id: string; policy_number: string }>;
-  claims: Array<{ id: string; claim_number: string }>;
+  policies: Array<{ id: string; policy_number: string; infoverse_policy_id?: string | null }>;
+  applications?: Array<{ id: string; application_number: string; status: string }>;
+  claims: Array<{ id: string; claim_number: string; status?: string }>;
 }) {
   const router = useRouter();
   const [search, setSearch] = React.useState("");
@@ -79,17 +81,32 @@ export function DocumentVaultClient({
       OTHER: "documents",
     };
 
-    const targetBucket = bucketMap[docType] || "documents";
+    let targetBucket = bucketMap[docType] || "documents";
     const storagePath = `${userId}/vault/${Date.now()}-${sanitizeFileName(file.name)}`;
 
     setUploading(true);
     try {
       const supabase = createBrowserSupabaseClient();
-      const { error: uploadErr } = await supabase.storage
+      let { error: uploadErr } = await supabase.storage
         .from(targetBucket)
         .upload(storagePath, file, { contentType: file.type, upsert: false });
 
-      if (uploadErr) throw new Error(uploadErr.message);
+      if (uploadErr && uploadErr.message.toLowerCase().includes("bucket not found") && targetBucket !== "documents") {
+        targetBucket = "documents";
+        const fallback = await supabase.storage
+          .from(targetBucket)
+          .upload(storagePath, file, { contentType: file.type, upsert: false });
+        uploadErr = fallback.error;
+      }
+
+      if (uploadErr) {
+        if (uploadErr.message.toLowerCase().includes("bucket not found")) {
+          throw new Error(
+            "Storage bucket not initialized in Supabase. Run the storage bucket SQL from 202612020002_complete_platform_upgrade.sql in Supabase SQL Editor."
+          );
+        }
+        throw new Error(uploadErr.message);
+      }
 
       const { error: metaErr } = await supabase.from("documents").insert({
         user_id: userId,
@@ -135,7 +152,7 @@ export function DocumentVaultClient({
       <Card>
         <CardHeader>
           <CardTitle className="text-base flex items-center gap-2">
-            <Upload className="h-4 w-4 text-[#2563EB]" />
+            <Upload className="h-4 w-4 text-[#9E0B22]" />
             Upload Private Insurance Document
           </CardTitle>
         </CardHeader>
@@ -149,22 +166,34 @@ export function DocumentVaultClient({
                 onChange={(e) => setDocType(e.target.value as DocumentType)}
               >
                 <option value="IDENTITY_VERIFICATION">Identity Verification (KYC)</option>
+                <option value="POLICY_DOCUMENT">Policy Document</option>
+                <option value="PAYMENT_RECEIPT">UPI Payment Receipt</option>
                 <option value="CLAIM_DOCUMENT">Claim Supporting Document</option>
+                <option value="RENEWAL_CERTIFICATE">Renewal Certificate</option>
                 <option value="SUPPORT_ATTACHMENT">Support Attachment</option>
                 <option value="OTHER">Other Insurance File</option>
               </SelectNative>
             </div>
             <div>
-              <Label>Associate Policy (Optional)</Label>
+              <Label>Associate Policy / Application (Optional)</Label>
               <SelectNative
                 className="mt-1.5"
                 value={policyId}
                 onChange={(e) => setPolicyId(e.target.value)}
               >
-                <option value="">None</option>
+                <option value="">
+                  {policies.length === 0 && applications.length === 0
+                    ? "None (No policies or applications yet)"
+                    : "None — General Personal Document"}
+                </option>
                 {policies.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.policy_number}
+                    Policy: {p.infoverse_policy_id || p.policy_number}
+                  </option>
+                ))}
+                {applications.map((a) => (
+                  <option key={a.id} value="" disabled>
+                    App: {a.application_number} ({a.status})
                   </option>
                 ))}
               </SelectNative>
@@ -176,10 +205,12 @@ export function DocumentVaultClient({
                 value={claimId}
                 onChange={(e) => setClaimId(e.target.value)}
               >
-                <option value="">None</option>
+                <option value="">
+                  {claims.length === 0 ? "None (No claims filed yet)" : "None — Not tied to a claim"}
+                </option>
                 {claims.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.claim_number}
+                    Claim: {c.claim_number}
                   </option>
                 ))}
               </SelectNative>

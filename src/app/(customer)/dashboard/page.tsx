@@ -88,12 +88,12 @@ export default async function CustomerDashboardOverviewPage() {
     .reduce((sum, p) => sum + Number(p.amount_inr || 0), 0);
 
   const stats = [
-    { label: "Total Policies", value: String(totalPolicies), icon: ShieldCheck, color: "text-[#1746A2]" },
+    { label: "Total Policies", value: String(totalPolicies), icon: ShieldCheck, color: "text-[#9E0B22]" },
     { label: "Active Policies", value: String(activePolicies), icon: ShieldCheck, color: "text-[#16A36A]" },
-    { label: "Pending Applications", value: String(pendingApplications), icon: FilePlus2, color: "text-[#6D5DFB]" },
+    { label: "Pending Applications", value: String(pendingApplications), icon: FilePlus2, color: "text-[#00A86B]" },
     { label: "Expired Policies", value: String(expiredPolicies), icon: ShieldX, color: "text-[#DC2626]" },
     { label: "Pending Claims", value: String(pendingClaims), icon: Clock, color: "text-[#F59E0B]" },
-    { label: "Upcoming Renewals", value: String(upcomingRenewals), icon: RefreshCw, color: "text-[#2563EB]" },
+    { label: "Upcoming Renewals", value: String(upcomingRenewals), icon: RefreshCw, color: "text-[#9E0B22]" },
     { label: "Total Premium Paid", value: formatInr(totalPremiumPaid), icon: CreditCard, color: "text-[#16A36A]" },
   ];
 
@@ -107,11 +107,11 @@ export default async function CustomerDashboardOverviewPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-1">
-            <span className="rounded-full bg-[#EAF0FF] px-2.5 py-0.5 font-mono text-xs font-bold text-[#1746A2] dark:bg-blue-950/60 dark:text-blue-300">
+            <span className="rounded-full bg-[#EAF0FF] px-2.5 py-0.5 font-mono text-xs font-bold text-[#9E0B22] dark:bg-blue-950/60 dark:text-blue-300">
               Customer ID: {profile.customer_id || "Pending Assignment"}
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#101D3A] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1D1313] dark:text-white">
             Welcome back, {profile.full_name}!
           </h1>
           <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -142,7 +142,7 @@ export default async function CustomerDashboardOverviewPage() {
                 <Icon className={`h-4 w-4 ${s.color}`} />
               </CardHeader>
               <CardContent>
-                <p className="text-xl sm:text-2xl font-bold text-[#101D3A] dark:text-white">
+                <p className="text-xl sm:text-2xl font-bold text-[#1D1313] dark:text-white">
                   {s.value}
                 </p>
               </CardContent>
@@ -200,10 +200,10 @@ export default async function CustomerDashboardOverviewPage() {
                   <Link
                     key={pol.id}
                     href={`/dashboard/policies/${pol.id}`}
-                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dbe4f8] p-3.5 hover:bg-[#F5F8FF] dark:border-slate-800 dark:hover:bg-slate-900/60"
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#EFE6E2] p-3.5 hover:bg-[#F6ECE9] dark:border-slate-800 dark:hover:bg-slate-900/60"
                   >
                     <div>
-                      <p className="text-sm font-semibold text-[#101D3A] dark:text-white">
+                      <p className="text-sm font-semibold text-[#1D1313] dark:text-white">
                         {(pol.policy as { name?: string } | null)?.name ?? "Insurance Policy"}
                       </p>
                       <p className="text-xs text-slate-500">
@@ -223,7 +223,7 @@ export default async function CustomerDashboardOverviewPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-base flex items-center gap-2">
-                <Bell className="h-4 w-4 text-[#6D5DFB]" />
+                <Bell className="h-4 w-4 text-[#00A86B]" />
                 Latest Notifications
               </CardTitle>
               <Button asChild variant="ghost" size="sm">
@@ -237,9 +237,9 @@ export default async function CustomerDashboardOverviewPage() {
                 (notifications ?? []).map((n) => (
                   <div
                     key={n.id}
-                    className="rounded-xl border border-[#dbe4f8] p-3 text-xs dark:border-slate-800"
+                    className="rounded-xl border border-[#EFE6E2] p-3 text-xs dark:border-slate-800"
                   >
-                    <p className="font-semibold text-[#101D3A] dark:text-white">{n.title}</p>
+                    <p className="font-semibold text-[#1D1313] dark:text-white">{n.title}</p>
                     <p className="text-slate-600 dark:text-slate-400 mt-0.5">{n.message}</p>
                   </div>
                 ))
@@ -267,7 +267,7 @@ export default async function CustomerDashboardOverviewPage() {
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between rounded-lg bg-[#F5F8FF] px-3 py-2 text-xs dark:bg-slate-900"
+                      className="flex items-center justify-between rounded-lg bg-[#F6ECE9] px-3 py-2 text-xs dark:bg-slate-900"
                     >
                       <span className="font-semibold">{pol.name}</span>
                       <span>{formatInr(pol.annual_premium_inr)}/yr</span>

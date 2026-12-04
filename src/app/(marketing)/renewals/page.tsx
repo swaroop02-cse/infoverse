@@ -22,7 +22,7 @@ export default function PublicRenewalsPage() {
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
         <Card>
           <CardHeader>
-            <BellRing className="h-6 w-6 text-[#1746A2]" />
+            <BellRing className="h-6 w-6 text-[#9E0B22]" />
             <CardTitle className="text-base pt-2">30 / 15 / 7 / 0-Day Alerts</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-slate-600 dark:text-slate-300">
@@ -32,7 +32,7 @@ export default function PublicRenewalsPage() {
 
         <Card>
           <CardHeader>
-            <RefreshCw className="h-6 w-6 text-[#6D5DFB]" />
+            <RefreshCw className="h-6 w-6 text-[#00A86B]" />
             <CardTitle className="text-base pt-2">Direct UPI Renewal Checkout</CardTitle>
           </CardHeader>
           <CardContent className="text-sm text-slate-600 dark:text-slate-300">
@@ -51,10 +51,10 @@ export default function PublicRenewalsPage() {
         </Card>
       </div>
 
-      <Card className="border-blue-200 bg-[#F5F8FF] dark:border-slate-800 dark:bg-[#111b33]">
+      <Card className="border-blue-200 bg-[#F6ECE9] dark:border-slate-800 dark:bg-[#1D1517]">
         <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <h2 className="text-lg font-bold text-[#101D3A] dark:text-white">
+            <h2 className="text-lg font-bold text-[#1D1313] dark:text-white">
               Ready to renew an active or expiring policy?
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300">

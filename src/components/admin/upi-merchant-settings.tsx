@@ -104,7 +104,7 @@ export function UpiMerchantSettings({
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
-          <QrCode className="h-5 w-5 text-[#1746A2]" />
+          <QrCode className="h-5 w-5 text-[#9E0B22]" />
           Direct UPI Merchant Configuration
         </CardTitle>
         <CardDescription>
@@ -166,8 +166,8 @@ export function UpiMerchantSettings({
                     onClick={() => toggleApp(app)}
                     className={`rounded-lg border px-3 py-1.5 text-xs font-medium cursor-pointer ${
                       active
-                        ? "border-[#1746A2] bg-blue-50 text-[#1746A2] dark:bg-blue-950/40 dark:text-blue-300"
-                        : "border-[#dbe4f8] text-slate-500 dark:border-slate-800"
+                        ? "border-[#9E0B22] bg-blue-50 text-[#9E0B22] dark:bg-blue-950/40 dark:text-blue-300"
+                        : "border-[#EFE6E2] text-slate-500 dark:border-slate-800"
                     }`}
                   >
                     {app}
@@ -188,7 +188,7 @@ export function UpiMerchantSettings({
             />
           </div>
 
-          <div className="rounded-xl border border-[#dbe4f8] p-4 space-y-3 dark:border-slate-800">
+          <div className="rounded-xl border border-[#EFE6E2] p-4 space-y-3 dark:border-slate-800">
             <label className="flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <input
                 type="checkbox"

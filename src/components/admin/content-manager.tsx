@@ -114,7 +114,7 @@ export function ContentAndCalculatorsManager({
         </CardHeader>
         <CardContent className="space-y-4">
           {calcConfigs.map((cfg) => (
-            <div key={cfg.id} className="rounded-xl border border-[#dbe4f8] p-4 space-y-3 dark:border-slate-800">
+            <div key={cfg.id} className="rounded-xl border border-[#EFE6E2] p-4 space-y-3 dark:border-slate-800">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-bold text-sm">{cfg.title} ({cfg.category_slug})</p>
                 {actorRole === "ADMIN" && (
@@ -178,7 +178,7 @@ export function ContentAndCalculatorsManager({
           )}
           <div className="space-y-2 text-xs">
             {faqs.map((f) => (
-              <div key={f.id} className="rounded-lg bg-[#F5F8FF] p-3 dark:bg-slate-900">
+              <div key={f.id} className="rounded-lg bg-[#F6ECE9] p-3 dark:bg-slate-900">
                 <p className="font-semibold">{f.question}</p>
                 <p className="text-slate-600 dark:text-slate-400 mt-0.5">{f.answer}</p>
               </div>
