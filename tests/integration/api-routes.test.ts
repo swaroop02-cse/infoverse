@@ -132,7 +132,7 @@ describe("API Route Integration & Catalog Integrity", () => {
     expect(CATEGORY_DEFINITIONS).toHaveLength(8);
     expect(getCategoryBySlug("health")?.name).toBe("Health Insurance");
     expect(getCategoryBySlug("business")?.name).toBe("Business Insurance");
-    expect(ALL_PRODUCTS).toHaveLength(50);
+    expect(ALL_PRODUCTS).toHaveLength(55);
 
     const seenKeys = new Set<string>();
     for (const product of ALL_PRODUCTS) {

@@ -1,9 +1,11 @@
-import crypto from "node:crypto";
 import { describe, expect, it } from "vitest";
 import {
-  verifyRazorpayPaymentSignature,
-  verifyRazorpayWebhookSignature,
-} from "@/lib/payments/razorpay";
+  buildAppSpecificUpiUri,
+  buildUpiIntentUri,
+  calculateGstBreakdown,
+  isValidUpiId,
+  isValidUtrNumber,
+} from "@/lib/payments/upi";
 import {
   buildComparisonSummary,
   fieldOrNotAvailable,
@@ -48,48 +50,34 @@ function makePolicy(overrides: Partial<InsurancePolicy>): InsurancePolicy {
   };
 }
 
-describe("Payments, Document Upload Validation & Comparison Engine", () => {
-  it("verifies valid Razorpay payment and webhook HMAC signatures and rejects tampering", () => {
-    const secret = "rzp_test_secret_123";
-    const orderId = "order_ABC123";
-    const paymentId = "pay_XYZ789";
-    const validSig = crypto
-      .createHmac("sha256", secret)
-      .update(`${orderId}|${paymentId}`)
-      .digest("hex");
+describe("Direct UPI Payments, Document Upload Validation & Comparison Engine", () => {
+  it("builds valid Direct UPI intent URIs, calculates GST breakdown, and validates UTR & UPI IDs", () => {
+    const breakdown = calculateGstBreakdown(10000);
+    expect(breakdown.basePremiumInr).toBe(10000);
+    expect(breakdown.gstInr).toBe(1800);
+    expect(breakdown.totalPayableInr).toBe(11800);
 
-    expect(
-      verifyRazorpayPaymentSignature({
-        orderId,
-        paymentId,
-        signature: validSig,
-        secret,
-      })
-    ).toBe(true);
+    const uri = buildUpiIntentUri({
+      merchantUpiId: "configure-merchant@upi",
+      merchantName: "INFOVERSE Insurance",
+      amountInr: breakdown.totalPayableInr,
+      paymentCode: "INF-PAY-2026-000001",
+      note: "Policy Payment",
+    });
 
-    expect(
-      verifyRazorpayPaymentSignature({
-        orderId,
-        paymentId,
-        signature: validSig.replace(/^./, validSig[0] === "a" ? "b" : "a"),
-        secret,
-      })
-    ).toBe(false);
+    expect(uri.startsWith("upi://pay?")).toBe(true);
+    expect(uri).toContain("pa=configure-merchant%40upi");
+    expect(uri).toContain("am=11800.00");
+    expect(uri).toContain("tr=INF-PAY-2026-000001");
 
-    const rawBody = JSON.stringify({ event: "payment.captured" });
-    const webhookSecret = "whsec_test_999";
-    const webhookSig = crypto
-      .createHmac("sha256", webhookSecret)
-      .update(rawBody)
-      .digest("hex");
+    expect(buildAppSpecificUpiUri("GOOGLE_PAY", uri).startsWith("tez://upi/pay?")).toBe(true);
+    expect(buildAppSpecificUpiUri("PHONEPE", uri).startsWith("phonepe://pay?")).toBe(true);
+    expect(buildAppSpecificUpiUri("PAYTM", uri).startsWith("paytmmp://pay?")).toBe(true);
 
-    expect(
-      verifyRazorpayWebhookSignature({
-        rawBody,
-        signature: webhookSig,
-        webhookSecret,
-      })
-    ).toBe(true);
+    expect(isValidUtrNumber("432198765432")).toBe(true);
+    expect(isValidUtrNumber("short")).toBe(false);
+    expect(isValidUpiId("merchant@okaxis")).toBe(true);
+    expect(isValidUpiId("invalid-upi")).toBe(false);
   });
 
   it("rejects incompatible categories and >4 plans in comparison engine", () => {

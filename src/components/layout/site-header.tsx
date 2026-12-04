@@ -9,6 +9,7 @@ import {
   GitCompareArrows,
   LayoutDashboard,
   Menu,
+  Monitor,
   Moon,
   ShieldAlert,
   Sun,
@@ -58,36 +59,25 @@ export function SiteHeader({
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
+  const navLinkClass = (active: boolean) =>
+    cn(
+      "rounded-full px-3 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
+      active
+        ? "bg-[#F6ECE9] text-[#1D1313] font-semibold dark:bg-[#2C1E21] dark:text-white"
+        : "text-[#4A3B3B] hover:text-[#9E0B22] hover:bg-[#F6ECE9]/60 dark:text-stone-300 dark:hover:bg-[#261b1d]"
+    );
+
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#dbe4f8] bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-[#0b1224]/95 no-print">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b border-[#EFE6E2] bg-[#FDFBF7]/95 backdrop-blur-md dark:border-[#352629] dark:bg-[#140E10]/95 no-print">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="shrink-0" aria-label="INFOVERSE Home">
           <InfoverseLogo />
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
-          <Link
-            href="/"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname === "/"
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
-          >
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
+          <Link href="/" className={navLinkClass(pathname === "/")}>
             Home
-          </Link>
-          <Link
-            href="/about"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname === "/about"
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
-          >
-            About Us
           </Link>
 
           <div className="relative" ref={dropdownRef}>
@@ -95,25 +85,28 @@ export function SiteHeader({
               type="button"
               onClick={() => setDropdownOpen((o) => !o)}
               aria-expanded={dropdownOpen}
-              className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+              className={cn(
+                navLinkClass(pathname.startsWith("/insurance")),
+                "inline-flex items-center gap-1 cursor-pointer"
+              )}
             >
               Insurance
               <ChevronDown
-                className={cn("h-4 w-4 transition-transform", dropdownOpen && "rotate-180")}
+                className={cn("h-3.5 w-3.5 transition-transform", dropdownOpen && "rotate-180")}
               />
             </button>
             {dropdownOpen && (
               <div
                 onClick={() => setDropdownOpen(false)}
-                className="absolute left-0 top-full mt-2 w-[540px] rounded-2xl border border-[#dbe4f8] bg-white p-4 shadow-xl dark:border-slate-800 dark:bg-[#111b33]"
+                className="absolute left-0 top-full mt-2 w-[540px] rounded-2xl border border-[#EFE6E2] bg-white p-4 shadow-xl dark:border-[#352629] dark:bg-[#1D1517]"
               >
                 <div className="mb-2 flex items-center justify-between px-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#6C5F5F]">
                     All Insurance Categories
                   </span>
                   <Link
                     href="/insurance"
-                    className="text-xs font-semibold text-[#2563EB] hover:underline"
+                    className="text-xs font-semibold text-[#9E0B22] hover:underline"
                   >
                     View Full Catalog →
                   </Link>
@@ -123,12 +116,12 @@ export function SiteHeader({
                     <Link
                       key={cat.href}
                       href={cat.href}
-                      className="rounded-xl p-2.5 hover:bg-[#F5F8FF] dark:hover:bg-slate-800/80 transition-colors"
+                      className="rounded-xl p-2.5 hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21] transition-colors"
                     >
-                      <p className="text-sm font-semibold text-[#101D3A] dark:text-white">
+                      <p className="text-sm font-semibold text-[#1D1313] dark:text-white">
                         {cat.label}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      <p className="text-xs text-[#6C5F5F] dark:text-stone-400 mt-0.5">
                         {cat.desc}
                       </p>
                     </Link>
@@ -140,76 +133,85 @@ export function SiteHeader({
 
           <Link
             href="/compare"
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname === "/compare"
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
+            className={cn(navLinkClass(pathname === "/compare"), "inline-flex items-center gap-1.5")}
           >
             <span>Compare Policies</span>
             {compareItems.length > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#6D5DFB] px-1.5 text-[11px] font-bold text-white">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#9E0B22] px-1.5 text-[11px] font-bold text-white">
                 {compareItems.length}
               </span>
             )}
           </Link>
 
-          <Link
-            href="/calculator"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname.startsWith("/calculator")
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
-          >
-            Calculator
+          <Link href="/calculator" className={navLinkClass(pathname.startsWith("/calculator"))}>
+            Premium Calculator
           </Link>
 
-          <Link
-            href="/claims"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname === "/claims"
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
-          >
+          <Link href="/claims" className={navLinkClass(pathname === "/claims")}>
             Claims
           </Link>
 
-          <Link
-            href="/contact"
-            className={cn(
-              "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-              pathname === "/contact"
-                ? "text-[#1746A2] bg-blue-50 dark:text-blue-400 dark:bg-blue-950/50"
-                : "text-slate-700 hover:text-[#1746A2] hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800"
-            )}
-          >
-            Contact Us
+          <Link href="/renewals" className={navLinkClass(pathname === "/renewals")}>
+            Renewals
+          </Link>
+
+          <Link href="/about" className={navLinkClass(pathname === "/about")}>
+            About Us
+          </Link>
+
+          <Link href="/contact" className={navLinkClass(pathname === "/contact")}>
+            Contact
           </Link>
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {mounted && (
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label="Toggle color theme"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            <div
+              className="hidden sm:inline-flex items-center rounded-full border border-[#EFE6E2] bg-white p-0.5 dark:border-[#352629] dark:bg-[#1D1517]"
+              role="group"
+              aria-label="Theme switcher"
             >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
+              <button
+                type="button"
+                aria-label="Light theme"
+                onClick={() => setTheme("light")}
+                className={cn(
+                  "rounded-full p-1.5 cursor-pointer transition-colors",
+                  theme === "light" ? "bg-[#F6ECE9] text-[#1D1313]" : "text-[#6C5F5F]"
+                )}
+              >
+                <Sun className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="Dark theme"
+                onClick={() => setTheme("dark")}
+                className={cn(
+                  "rounded-full p-1.5 cursor-pointer transition-colors",
+                  theme === "dark" ? "bg-[#2C1E21] text-white" : "text-[#6C5F5F]"
+                )}
+              >
+                <Moon className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                aria-label="System theme"
+                onClick={() => setTheme("system")}
+                className={cn(
+                  "rounded-full p-1.5 cursor-pointer transition-colors",
+                  theme === "system" ? "bg-[#F6ECE9] text-[#1D1313] dark:bg-[#2C1E21] dark:text-white" : "text-[#6C5F5F]"
+                )}
+              >
+                <Monitor className="h-3.5 w-3.5" />
+              </button>
+            </div>
           )}
 
           {compareItems.length > 0 && (
             <Link
               href="/compare"
-              className="hidden sm:inline-flex lg:hidden items-center gap-1 rounded-lg bg-violet-50 px-2.5 py-1.5 text-xs font-semibold text-[#6D5DFB]"
+              className="hidden sm:inline-flex lg:hidden items-center gap-1 rounded-full bg-[#F6ECE9] px-2.5 py-1.5 text-xs font-semibold text-[#9E0B22]"
             >
               <GitCompareArrows className="h-3.5 w-3.5" />
               {compareItems.length}
@@ -219,14 +221,14 @@ export function SiteHeader({
           {userSummary ? (
             <div className="hidden lg:flex items-center gap-2">
               {["ADMIN", "SUPPORT_AGENT"].includes(userSummary.role) && (
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="outline" size="sm" className="rounded-full">
                   <Link href="/admin">
                     <ShieldAlert className="h-4 w-4" />
                     Admin Portal
                   </Link>
                 </Button>
               )}
-              <Button asChild size="sm">
+              <Button asChild size="sm" className="rounded-full px-4">
                 <Link href="/dashboard">
                   <LayoutDashboard className="h-4 w-4" />
                   Dashboard
@@ -234,12 +236,15 @@ export function SiteHeader({
               </Button>
             </div>
           ) : (
-            <div className="hidden lg:flex items-center gap-2">
-              <Button asChild variant="outline" size="sm">
-                <Link href="/login">Login</Link>
-              </Button>
-              <Button asChild size="sm">
-                <Link href="/register">Register</Link>
+            <div className="hidden lg:flex items-center gap-3">
+              <Link
+                href="/login"
+                className="text-sm font-semibold text-[#1D1313] hover:text-[#9E0B22] dark:text-stone-200 whitespace-nowrap"
+              >
+                Log in
+              </Link>
+              <Button asChild size="sm" className="rounded-full px-4">
+                <Link href="/register">Get started</Link>
               </Button>
             </div>
           )}
@@ -261,16 +266,13 @@ export function SiteHeader({
       {mobileOpen && (
         <div
           onClick={() => setMobileOpen(false)}
-          className="border-t border-[#dbe4f8] bg-white px-4 py-4 lg:hidden dark:border-slate-800 dark:bg-[#0b1224]"
+          className="border-t border-[#EFE6E2] bg-[#FDFBF7] px-4 py-4 lg:hidden dark:border-[#352629] dark:bg-[#140E10]"
         >
           <div className="space-y-1">
-            <Link href="/" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            <Link href="/" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
               Home
             </Link>
-            <Link href="/about" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
-              About Us
-            </Link>
-            <Link href="/insurance" className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#1746A2] dark:text-blue-400">
+            <Link href="/insurance" className="block rounded-lg px-3 py-2 text-sm font-semibold text-[#9E0B22]">
               All Insurance Products
             </Link>
             <div className="grid grid-cols-2 gap-1 pl-3 py-1">
@@ -278,44 +280,50 @@ export function SiteHeader({
                 <Link
                   key={cat.href}
                   href={cat.href}
-                  className="rounded-md px-2 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-md px-2 py-1.5 text-xs font-medium text-[#6C5F5F] hover:bg-[#F6ECE9] dark:text-stone-300 dark:hover:bg-[#2C1E21]"
                 >
                   {cat.label}
                 </Link>
               ))}
             </div>
-            <Link href="/compare" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            <Link href="/compare" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
               Compare Policies ({compareItems.length})
             </Link>
-            <Link href="/calculator" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            <Link href="/calculator" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
               Premium Calculator
             </Link>
-            <Link href="/claims" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
+            <Link href="/claims" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
               Claims Center
             </Link>
-            <Link href="/contact" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">
-              Contact Us
+            <Link href="/renewals" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
+              Renewals
+            </Link>
+            <Link href="/about" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
+              About Us
+            </Link>
+            <Link href="/contact" className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[#F6ECE9] dark:hover:bg-[#2C1E21]">
+              Contact
             </Link>
           </div>
-          <div className="mt-4 flex flex-col gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+          <div className="mt-4 flex flex-col gap-2 border-t border-[#EFE6E2] pt-4 dark:border-[#352629]">
             {userSummary ? (
               <>
-                <Button asChild className="w-full">
+                <Button asChild className="w-full rounded-full">
                   <Link href="/dashboard">Go to Dashboard</Link>
                 </Button>
                 {["ADMIN", "SUPPORT_AGENT"].includes(userSummary.role) && (
-                  <Button asChild variant="outline" className="w-full">
+                  <Button asChild variant="outline" className="w-full rounded-full">
                     <Link href="/admin">Admin Portal</Link>
                   </Button>
                 )}
               </>
             ) : (
               <div className="grid grid-cols-2 gap-2">
-                <Button asChild variant="outline">
-                  <Link href="/login">Login</Link>
+                <Button asChild variant="outline" className="rounded-full">
+                  <Link href="/login">Log in</Link>
                 </Button>
-                <Button asChild>
-                  <Link href="/register">Register</Link>
+                <Button asChild className="rounded-full">
+                  <Link href="/register">Get started</Link>
                 </Button>
               </div>
             )}

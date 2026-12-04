@@ -5,7 +5,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { AlertBox } from "@/components/ui/feedback";
-import { DemoDataBadge } from "@/components/brand/infoverse-logo";
 import { PolicyDetailActions } from "@/components/dashboard/policy-detail-actions";
 import { getAuthenticatedProfile } from "@/lib/supabase/server";
 import { formatDate, formatInr, formatInrCompact } from "@/lib/utils";
@@ -58,13 +57,12 @@ export default async function CustomerPolicyDetailPage({
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <StatusBadge status={policy.status} />
-            {policy.is_demo && <DemoDataBadge label="DEMO RECORD" />}
           </div>
           <h1 className="text-2xl font-bold text-[#101D3A] dark:text-white">
             {basePlan?.name ?? "Insurance Policy"}
           </h1>
           <p className="text-sm text-slate-500 font-mono">
-            Policy Number: {policy.policy_number}
+            Infoverse ID: {policy.infoverse_policy_id || "Pending"} • Insurer Policy No: {policy.policy_number}
           </p>
         </div>
         <div className="flex gap-2 no-print">

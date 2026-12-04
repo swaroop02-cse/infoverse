@@ -53,7 +53,7 @@ export default async function AdminReportsPage() {
         />
         <CsvExportCard
           title="Payments Report"
-          description="Razorpay and Demo payment transactions."
+          description="Direct UPI payment transactions and verification statuses."
           fileName="infoverse-payments.csv"
           headers={["Receipt No", "Gateway", "Amount INR", "Status", "Paid At"]}
           rows={(payments ?? []).map((p) => [p.receipt_number, p.gateway, p.amount_inr, p.status, p.paid_at])}

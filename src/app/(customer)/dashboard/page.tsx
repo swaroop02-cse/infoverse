@@ -84,7 +84,7 @@ export default async function CustomerDashboardOverviewPage() {
     ["UPCOMING", "REMINDER_SENT", "REQUESTED", "PAYMENT_PENDING"].includes(r.status)
   ).length;
   const totalPremiumPaid = paymentList
-    .filter((p) => p.status === "SUCCESSFUL")
+    .filter((p) => ["VERIFIED", "SUCCESSFUL"].includes(p.status))
     .reduce((sum, p) => sum + Number(p.amount_inr || 0), 0);
 
   const stats = [
@@ -106,6 +106,11 @@ export default async function CustomerDashboardOverviewPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
+          <div className="flex flex-wrap items-center gap-2 mb-1">
+            <span className="rounded-full bg-[#EAF0FF] px-2.5 py-0.5 font-mono text-xs font-bold text-[#1746A2] dark:bg-blue-950/60 dark:text-blue-300">
+              Customer ID: {profile.customer_id || "Pending Assignment"}
+            </span>
+          </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-[#101D3A] dark:text-white">
             Welcome back, {profile.full_name}!
           </h1>

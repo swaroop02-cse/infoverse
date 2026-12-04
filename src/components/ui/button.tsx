@@ -9,20 +9,20 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#1746A2] text-white shadow-sm hover:bg-[#133b8a] dark:bg-blue-600 dark:hover:bg-blue-700",
+          "bg-[#9E0B22] text-white shadow-sm hover:bg-[#7E081B] dark:bg-[#C81E37] dark:hover:bg-[#a6182d]",
         secondary:
-          "bg-[#2563EB] text-white shadow-sm hover:bg-blue-700",
+          "bg-[#00D285] text-[#0D261C] shadow-sm hover:bg-[#00b874] font-bold",
         accent:
-          "bg-[#6D5DFB] text-white shadow-sm hover:bg-[#5a49f5]",
+          "bg-[#1D1313] text-white shadow-sm hover:bg-[#332222]",
         outline:
-          "border border-[#cbd8f3] bg-white text-[#101D3A] hover:bg-[#F5F8FF] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
+          "border border-[#E5D8D3] bg-white text-[#1D1313] hover:bg-[#F6ECE9] dark:border-[#352629] dark:bg-[#1D1517] dark:text-[#FAF4F2] dark:hover:bg-[#2C1E21]",
         ghost:
-          "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800",
+          "text-[#4A3B3B] hover:bg-[#F6ECE9] dark:text-stone-200 dark:hover:bg-[#2C1E21]",
         destructive:
           "bg-[#DC2626] text-white shadow-sm hover:bg-red-700",
         success:
-          "bg-[#16A36A] text-white shadow-sm hover:bg-emerald-700",
-        link: "text-[#2563EB] underline-offset-4 hover:underline",
+          "bg-[#00A86B] text-white shadow-sm hover:bg-emerald-700",
+        link: "text-[#9E0B22] underline-offset-4 hover:underline",
       },
       size: {
         default: "h-10 px-4 py-2",

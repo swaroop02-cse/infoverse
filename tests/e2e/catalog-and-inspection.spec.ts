@@ -74,11 +74,17 @@ test.describe("INFOVERSE Live App Inspection & End-to-End Catalog", () => {
     await expect(page.getByText("Lowest Displayed Annual Premium")).toBeVisible();
   });
 
-  test("auth routes display Sign In and Create Account forms cleanly", async ({ page }) => {
+  test("auth routes display Sign In, Mobile OTP, and Renewals cleanly", async ({ page }) => {
     await page.goto("/login");
     await expect(page.getByRole("heading", { name: "Welcome Back" })).toBeVisible();
     await expect(page.getByLabel("Email Address")).toBeVisible();
     await expect(page.getByLabel("Password")).toBeVisible();
+
+    await page.getByRole("button", { name: "Mobile OTP" }).click();
+    await expect(page.getByLabel(/Mobile Number/i)).toBeVisible();
+
+    await page.goto("/renewals");
+    await expect(page.getByRole("heading", { name: "Policy Renewals Center" })).toBeVisible();
 
     await page.goto("/register");
     await expect(page.getByLabel(/Email/i).first()).toBeVisible();

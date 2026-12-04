@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export function InfoverseLogo({
   className,
-  showTagline = false,
+  showTagline = true,
   compact = false,
 }: {
   className?: string;
@@ -12,56 +12,42 @@ export function InfoverseLogo({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
-      <svg
-        width={compact ? 32 : 38}
-        height={compact ? 32 : 38}
-        viewBox="0 0 44 44"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
+      <span
+        className={cn(
+          "inline-flex items-center justify-center rounded-xl bg-[#9E0B22] text-white shadow-xs shrink-0",
+          compact ? "h-8 w-8" : "h-9 w-9"
+        )}
         aria-hidden="true"
-        className="shrink-0"
       >
-        <defs>
-          <linearGradient id="infoverseShieldGrad" x1="6" y1="4" x2="38" y2="40" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1746A2" />
-            <stop offset="100%" stopColor="#2563EB" />
-          </linearGradient>
-          <linearGradient id="infoverseInfinityGrad" x1="10" y1="22" x2="34" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#C4B5FD" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M22 3.5L38 9.8V21.2C38 30.8 31.1 38.4 22 41C12.9 38.4 6 30.8 6 21.2V9.8L22 3.5Z"
-          fill="url(#infoverseShieldGrad)"
-        />
-        <path
-          d="M22 6L35.4 11.4V21.1C35.4 29.2 29.6 35.7 22 38.1C14.4 35.7 8.6 29.2 8.6 21.1V11.4L22 6Z"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M15.4 22C15.4 19.6 17.3 18 19.2 18C21.2 18 22.7 20.1 24.8 20.1C26.7 20.1 28.6 18.6 28.6 22C28.6 24.4 26.7 26 24.8 26C22.8 26 21.3 23.9 19.2 23.9C17.3 23.9 15.4 25.4 15.4 22Z"
-          stroke="url(#infoverseInfinityGrad)"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M19.2 18C21.5 18 22.5 26 24.8 26M24.8 18C22.5 18 21.5 26 19.2 26"
-          stroke="url(#infoverseInfinityGrad)"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+        <svg
+          width={compact ? 18 : 20}
+          height={compact ? 18 : 20}
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M12 2.5L19.5 5.5V11.5C19.5 16.4 16.3 20.4 12 21.8C7.7 20.4 4.5 16.4 4.5 11.5V5.5L12 2.5Z"
+            stroke="white"
+            strokeWidth="1.9"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M9 12.2L11 14.2L15.2 9.8"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
       <span className="flex flex-col leading-none">
-        <span className="text-lg font-bold tracking-tight text-[#101D3A] dark:text-white">
-          INFO<span className="text-[#2563EB] dark:text-blue-400">VERSE</span>
+        <span className="text-base font-extrabold tracking-tight text-[#1D1313] dark:text-white">
+          INFOVERSE
         </span>
         {showTagline && (
-          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
-            Your Protection, Your Future.
+          <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-[#6C5F5F] dark:text-stone-400 mt-1">
+            PROTECTION, SIMPLIFIED
           </span>
         )}
       </span>

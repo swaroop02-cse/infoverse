@@ -6,7 +6,6 @@ import { Check, GitCompareArrows, ArrowRight, ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { DemoDataBadge } from "@/components/brand/infoverse-logo";
 import { useCompare } from "@/components/providers/app-providers";
 import { formatInr, formatInrCompact } from "@/lib/utils";
 import type { InsurancePolicy } from "@/types/database";
@@ -23,10 +22,9 @@ export function PolicyCard({ policy }: { policy: InsurancePolicy }) {
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
             <Badge variant="default">{categoryName}</Badge>
-            {policy.is_demo && <DemoDataBadge label="DEMO DATA" />}
           </div>
           <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            {policy.provider?.name ?? "Configured Demo Provider"}
+            {policy.provider?.name ?? "Insurance Provider"}
           </p>
           <CardTitle className="mt-1 text-lg text-[#101D3A] dark:text-white">
             {policy.name}

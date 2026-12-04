@@ -75,7 +75,7 @@ export const LEGAL_DOCUMENTS: Record<string, LegalDocumentData> = {
     sections: [
       {
         heading: "1. Demo & Test Mode Transactions",
-        body: "When Razorpay test mode or Demo Payment Mode is active, no real monetary funds are debited or settled.",
+        body: "Direct UPI payments remain in Verification Pending until confirmed by an authorized administrator or bank-provided merchant UPI verification API. Refunds for eligible cancellations follow insurer-specific terms.",
       },
       {
         heading: "2. Policy Free-Look & Cancellation",

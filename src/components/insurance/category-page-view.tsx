@@ -207,7 +207,7 @@ export async function CategoryPageView({
         <SectionHeader
           eyebrow="Sample Policy Catalog"
           title={`Available ${category.name} Plans`}
-          description="Live plans persisted in Supabase PostgreSQL. Sample entries are clearly labeled as demo data."
+          description="Plans retrieved from Supabase PostgreSQL with transparent terms and coverage breakdowns."
         />
         {!policiesResult.configured ? (
           <AlertBox variant="warning" title="Connect Supabase to View Live Comparable Plans">

@@ -11,15 +11,9 @@ import { AlertBox } from "@/components/ui/feedback";
 import { DemoDataBadge } from "@/components/brand/infoverse-logo";
 import { createBrowserSupabaseClient } from "@/lib/supabase/client";
 import { invokeEdgeFunction } from "@/lib/supabase/functions";
-import { DemoCheckoutPanel } from "@/components/payments/demo-checkout-panel";
+import { DirectUpiCheckout, type DirectUpiOrderPayload } from "@/components/payments/direct-upi-checkout";
 import { formatInr, formatInrCompact } from "@/lib/utils";
 import type { InsurancePolicy, Profile } from "@/types/database";
-
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
-  }
-}
 
 export function PolicyApplicationWizard({
   policies,
@@ -60,12 +54,9 @@ export function PolicyApplicationWizard({
     id: string;
     application_number: string;
   } | null>(null);
-  const [paymentOrder, setPaymentOrder] = React.useState<{
-    payment: { id: string; receipt_number: string; gateway: string; razorpay_order_id: string; amount_inr: number };
-    razorpayKeyId: string | null;
-    mode: string;
-    notice: string;
-  } | null>(null);
+  const [paymentOrder, setPaymentOrder] = React.useState<
+    (DirectUpiOrderPayload & { notice: string }) | null
+  >(null);
   const [completed, setCompleted] = React.useState(false);
 
   const selectedPolicy = policies.find((p) => p.id === selectedPolicyId);
@@ -127,12 +118,10 @@ export function PolicyApplicationWizard({
 
       setApplicationRecord(createdApp);
 
-      // Step 7: Create Payment Order via trusted Supabase Edge Function
-      const { data: orderData, error: fnErr } = await invokeEdgeFunction<{
-        payment: { id: string; amount_inr: number; razorpay_order_id: string };
-        mode: string;
-        razorpayKeyId?: string | null;
-      }>("payment-create-order", { applicationId: createdApp.id });
+      // Step 7: Create Direct UPI Payment Order via trusted Supabase Edge Function
+      const { data: orderData, error: fnErr } = await invokeEdgeFunction<
+        DirectUpiOrderPayload & { notice: string }
+      >("payment-create-order", { applicationId: createdApp.id });
 
       if (fnErr || !orderData?.payment) {
         throw new Error(
@@ -141,9 +130,9 @@ export function PolicyApplicationWizard({
         );
       }
 
-      setPaymentOrder(orderData as never);
+      setPaymentOrder(orderData);
       setStep(5);
-      toast.success(`Application ${createdApp.application_number} submitted. Ready for payment verification.`);
+      toast.success(`Application ${createdApp.application_number} submitted. Ready for Direct UPI payment.`);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Could not submit application.");
     } finally {
@@ -151,81 +140,28 @@ export function PolicyApplicationWizard({
     }
   }
 
-  async function handleDemoVerifyPayment() {
-    if (!paymentOrder) return;
+  async function handleSubmitUtr(payload: {
+    paymentId: string;
+    utrNumber: string;
+    upiApp: string;
+    payerUpiId?: string;
+    receiptDocumentId?: string;
+  }) {
     setSubmitting(true);
     try {
       const { error } = await invokeEdgeFunction("payment-verify", {
-        paymentId: paymentOrder.payment.id,
-        demo_confirm: true,
+        action: "submit_utr",
+        ...payload,
       });
       if (error) {
         throw new Error(error);
       }
       setCompleted(true);
       setStep(6);
-      toast.success("Demo payment verified. Application forwarded to Awaiting Insurer.");
+      toast.success("UTR submitted. Payment status is now Verification Pending.");
       router.refresh();
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Payment verification failed.");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  async function handleRazorpayCheckout() {
-    if (!paymentOrder?.razorpayKeyId) return;
-    setSubmitting(true);
-    try {
-      if (!window.Razorpay) {
-        await new Promise<void>((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = "https://checkout.razorpay.com/v1/checkout.js";
-          script.onload = () => resolve();
-          script.onerror = () => reject(new Error("Failed to load Razorpay Checkout"));
-          document.body.appendChild(script);
-        });
-      }
-
-      const RazorpayCtor = window.Razorpay;
-      if (!RazorpayCtor) throw new Error("Razorpay Checkout unavailable");
-
-      const rzp = new RazorpayCtor({
-        key: paymentOrder.razorpayKeyId,
-        amount: Math.round(paymentOrder.payment.amount_inr * 100),
-        currency: "INR",
-        name: "INFOVERSE",
-        description: `Application ${applicationRecord?.application_number}`,
-        order_id: paymentOrder.payment.razorpay_order_id,
-        prefill: {
-          name: fullName,
-          email: profile.email,
-          contact: mobile,
-        },
-        handler: async (response: {
-          razorpay_order_id: string;
-          razorpay_payment_id: string;
-          razorpay_signature: string;
-        }) => {
-          const { error } = await invokeEdgeFunction("payment-verify", {
-            paymentId: paymentOrder.payment.id,
-            razorpay_order_id: response.razorpay_order_id,
-            razorpay_payment_id: response.razorpay_payment_id,
-            razorpay_signature: response.razorpay_signature,
-          });
-          if (error) {
-            toast.error(`Signature verification failed: ${error}`);
-            return;
-          }
-          setCompleted(true);
-          setStep(6);
-          toast.success("Razorpay payment verified! Application moved to Awaiting Insurer.");
-          router.refresh();
-        },
-      });
-      rzp.open();
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Checkout failed.");
+      toast.error(err instanceof Error ? err.message : "Could not submit UTR.");
     } finally {
       setSubmitting(false);
     }
@@ -494,38 +430,20 @@ export function PolicyApplicationWizard({
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <CreditCard className="h-5 w-5 text-[#2563EB]" />
-              Steps 7–8: Payment Initiation &amp; Server Verification
+              Steps 7–8: Direct UPI Payment &amp; UTR Submission
             </CardTitle>
             <CardDescription>
-              Application {applicationRecord.application_number} • Receipt {paymentOrder.payment.receipt_number}
+              Application {applicationRecord.application_number} • Payment{" "}
+              {paymentOrder.payment.payment_code || paymentOrder.payment.receipt_number}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            <AlertBox variant="info" title={paymentOrder.mode === "DEMO_MODE" ? "Demo Payment Test Mode" : "Razorpay Test Checkout Ready"}>
-              {paymentOrder.notice}
-            </AlertBox>
-
-            {paymentOrder.mode === "RAZORPAY_TEST" && paymentOrder.razorpayKeyId ? (
-              <>
-                <div className="rounded-xl bg-[#F5F8FF] p-4 flex items-center justify-between dark:bg-slate-900">
-                  <span className="text-sm font-medium">Amount Payable</span>
-                  <span className="text-xl font-bold text-[#1746A2] dark:text-blue-400">
-                    {formatInr(paymentOrder.payment.amount_inr)}
-                  </span>
-                </div>
-                <Button type="button" size="lg" className="w-full" onClick={handleRazorpayCheckout} disabled={submitting}>
-                  Pay via Razorpay Test Checkout
-                </Button>
-              </>
-            ) : (
-              <DemoCheckoutPanel
-                amountInr={paymentOrder.payment.amount_inr}
-                referenceLabel={`Application ${applicationRecord.application_number}`}
-                receiptNumber={paymentOrder.payment.receipt_number}
-                submitting={submitting}
-                onConfirm={() => handleDemoVerifyPayment()}
-              />
-            )}
+            <DirectUpiCheckout
+              order={paymentOrder}
+              referenceLabel={`Application ${applicationRecord.application_number}`}
+              submitting={submitting}
+              onSubmitUtr={handleSubmitUtr}
+            />
           </CardContent>
         </Card>
       )}
@@ -535,19 +453,19 @@ export function PolicyApplicationWizard({
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
               <CheckCircle2 className="h-6 w-6" />
-              Steps 9–10: Payment Verified — Awaiting Insurer Confirmation
+              Steps 9–10: UTR Submitted — Verification Pending
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 text-sm">
             <p>
-              Application <strong>{applicationRecord.application_number}</strong> has recorded payment receipt{" "}
-              <strong>{paymentOrder?.payment.receipt_number}</strong> and is now in{" "}
-              <strong>Awaiting Insurer</strong> status.
+              Application <strong>{applicationRecord.application_number}</strong> has recorded your UTR for payment{" "}
+              <strong>{paymentOrder?.payment.payment_code || paymentOrder?.payment.receipt_number}</strong>. Payment status is{" "}
+              <strong>Verification Pending</strong> until verified by Admin or bank API.
             </p>
-            <AlertBox variant="warning" title="Pending Insurer Issuance">
+            <AlertBox variant="warning" title="Verification &amp; Insurer Issuance Pending">
               <ShieldAlert className="h-4 w-4 inline mr-1" />
-              Your policy record is currently marked <strong>Awaiting Provider</strong> and will become{" "}
-              <strong>Active</strong> only once verified insurer issuance confirmation is recorded.
+              Your policy is not active yet. Once payment is verified and the insurer issues confirmation, your policy will move to{" "}
+              <strong>Active</strong>.
             </AlertBox>
             <div className="flex flex-wrap gap-3">
               <Button onClick={() => router.push("/dashboard/applications")}>

@@ -75,8 +75,8 @@ export async function ProductDetailView({
                   </Link>
                 </Button>
                 <Button asChild variant="secondary">
-                  <Link href="/contact?subject=Product%20Enquiry">
-                    Get a Quote / Enquire
+                  <Link href="/dashboard/applications/new">
+                    Apply Online Now
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>

@@ -46,6 +46,66 @@ export function RealtimeNotifier({ userId }: { userId: string }) {
           router.refresh();
         }
       )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "payments",
+          filter: `user_id=eq.${userId}`,
+        },
+        (payload) => {
+          const receipt = (payload.new as { receipt_number?: string })?.receipt_number;
+          const status = (payload.new as { status?: string })?.status;
+          if (receipt && status === "SUCCESSFUL") {
+            toast.success(`Payment ${receipt} confirmed.`);
+          } else if (receipt && status === "FAILED") {
+            toast.error(`Payment ${receipt} failed.`);
+          }
+          router.refresh();
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "policy_applications",
+          filter: `user_id=eq.${userId}`,
+        },
+        (payload) => {
+          const appNo = (payload.new as { application_number?: string })?.application_number;
+          const status = (payload.new as { status?: string })?.status;
+          if (appNo && status) {
+            toast.info(`Application ${appNo} is now ${status.replace(/_/g, " ")}`);
+          }
+          router.refresh();
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "*",
+          schema: "public",
+          table: "user_policies",
+          filter: `user_id=eq.${userId}`,
+        },
+        () => {
+          router.refresh();
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "renewals",
+          filter: `user_id=eq.${userId}`,
+        },
+        () => {
+          router.refresh();
+        }
+      )
       .subscribe();
 
     return () => {

@@ -6,10 +6,12 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
   Bell,
+  Bookmark,
   ClipboardList,
   Compass,
   CreditCard,
   FileArchive,
+  FileCheck2,
   FilePlus2,
   GitCompareArrows,
   HelpCircle,
@@ -23,6 +25,7 @@ import {
   ShieldCheck,
   Sun,
   User,
+  Users,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -42,6 +45,9 @@ const NAV_ITEMS = [
   { href: "/dashboard/claims", label: "My Claims", icon: ClipboardList },
   { href: "/dashboard/documents", label: "My Documents", icon: FileArchive },
   { href: "/dashboard/renewals", label: "Renewals", icon: RefreshCw },
+  { href: "/dashboard/family", label: "Family & Nominees", icon: Users },
+  { href: "/dashboard/kyc", label: "KYC Verification", icon: FileCheck2 },
+  { href: "/dashboard/quotes", label: "Saved Quotes", icon: Bookmark },
   { href: "/dashboard/notifications", label: "Notifications", icon: Bell },
   { href: "/dashboard/support", label: "Support Tickets", icon: HelpCircle },
   { href: "/dashboard/profile", label: "My Profile", icon: User },

@@ -2,7 +2,6 @@ import {
   authenticateRequest,
   corsHeaders,
   errorResponse,
-  getEnv,
   jsonResponse,
 } from "../_shared/supabase.ts";
 
@@ -23,13 +22,14 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const applicationId = body?.applicationId as string | undefined;
     const renewalId = body?.renewalId as string | undefined;
+    const upiApp = (body?.upiApp as string | undefined) || "PHONEPE";
 
     if (!applicationId && !renewalId) {
       return errorResponse("Either applicationId or renewalId is required.");
     }
 
-    let amountInr = 0;
-    let isDemo = true;
+    let basePremiumInr = 0;
+    let isDemo = false;
     let targetUserPolicyId: string | null = null;
     let referenceLabel = "";
 
@@ -46,10 +46,20 @@ Deno.serve(async (req) => {
       if (app.user_id !== auth.user.id) {
         return errorResponse("Forbidden: you do not own this application.", 403);
       }
-      if (!["SUBMITTED", "UNDER_REVIEW", "PAYMENT_PENDING", "ADDITIONAL_INFO_REQUIRED"].includes(app.status)) {
+      if (
+        ![
+          "SUBMITTED",
+          "DOCUMENTS_PENDING",
+          "KYC_PENDING",
+          "UNDER_REVIEW",
+          "APPROVED",
+          "PAYMENT_PENDING",
+          "ADDITIONAL_INFO_REQUIRED",
+        ].includes(app.status)
+      ) {
         return errorResponse(`Application in status ${app.status} cannot initiate payment.`, 409);
       }
-      amountInr = Number(app.quoted_premium_inr);
+      basePremiumInr = Number(app.quoted_premium_inr);
       isDemo = Boolean(app.is_demo);
       referenceLabel = app.application_number;
     } else if (renewalId) {
@@ -65,58 +75,34 @@ Deno.serve(async (req) => {
       if (renewal.user_id !== auth.user.id) {
         return errorResponse("Forbidden: you do not own this renewal.", 403);
       }
-      amountInr = Number(renewal.renewal_premium_inr);
+      basePremiumInr = Number(renewal.renewal_premium_inr);
       targetUserPolicyId = renewal.user_policy_id;
       referenceLabel = renewal.renewal_number;
     }
 
-    if (!Number.isFinite(amountInr) || amountInr <= 0) {
+    if (!Number.isFinite(basePremiumInr) || basePremiumInr <= 0) {
       return errorResponse("Invalid server-side premium amount.", 400);
     }
 
-    const amountPaise = Math.round(amountInr * 100);
+    const gstInr = Math.round(basePremiumInr * 0.18 * 100) / 100;
+    const totalPayableInr = Math.round((basePremiumInr + gstInr) * 100) / 100;
+
+    // Load merchant UPI configuration from Supabase
+    const { data: merchantConfig } = await auth.serviceClient
+      .from("upi_merchant_configs")
+      .select(
+        "merchant_upi_id, merchant_display_name, merchant_qr_url, supported_apps, payment_instructions, bank_verification_enabled, is_placeholder",
+      )
+      .eq("id", 1)
+      .maybeSingle();
+
+    const merchantUpiId = merchantConfig?.merchant_upi_id || "configure-merchant@upi";
+    const merchantDisplayName =
+      merchantConfig?.merchant_display_name || "INFOVERSE Insurance Marketplace";
+
     const receiptNumber = `RCPT-${Date.now()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 
-    const rzpKeyId = getEnv("RAZORPAY_KEY_ID");
-    const rzpKeySecret = getEnv("RAZORPAY_KEY_SECRET");
-    const hasRazorpayCredentials = Boolean(
-      rzpKeyId &&
-        rzpKeySecret &&
-        !rzpKeyId.includes("your_key") &&
-        !rzpKeySecret.includes("your_razorpay"),
-    );
-
-    let gateway: "RAZORPAY" | "DEMO_TEST" = "DEMO_TEST";
-    let razorpayOrderId = `order_demo_${crypto.randomUUID().replace(/-/g, "").slice(0, 14)}`;
-
-    if (hasRazorpayCredentials) {
-      const basicAuth = btoa(`${rzpKeyId}:${rzpKeySecret}`);
-      const orderResp = await fetch("https://api.razorpay.com/v1/orders", {
-        method: "POST",
-        headers: {
-          Authorization: `Basic ${basicAuth}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          amount: amountPaise,
-          currency: "INR",
-          receipt: receiptNumber,
-          notes: {
-            infoverse_ref: referenceLabel,
-            user_id: auth.user.id,
-          },
-        }),
-      });
-
-      if (!orderResp.ok) {
-        const errBody = await orderResp.text();
-        return errorResponse(`Razorpay order creation failed: ${errBody}`, 502);
-      }
-      const orderJson = await orderResp.json();
-      gateway = "RAZORPAY";
-      razorpayOrderId = orderJson.id;
-    }
-
+    // Insert payment row first so DB trigger assigns atomic INF-PAY-YYYY-000001
     const { data: payment, error: insertErr } = await auth.serviceClient
       .from("payments")
       .insert({
@@ -125,19 +111,37 @@ Deno.serve(async (req) => {
         user_policy_id: targetUserPolicyId,
         renewal_id: renewalId ?? null,
         receipt_number: receiptNumber,
-        gateway,
-        razorpay_order_id: razorpayOrderId,
-        amount_inr: amountInr,
+        gateway: "DIRECT_UPI",
+        upi_app: upiApp,
+        base_premium_inr: basePremiumInr,
+        gst_inr: gstInr,
+        amount_inr: totalPayableInr,
         currency: "INR",
-        status: "CREATED",
-        is_demo: isDemo || gateway === "DEMO_TEST",
+        status: "AWAITING_PAYMENT",
+        is_demo: isDemo,
       })
-      .select("id, receipt_number, gateway, razorpay_order_id, amount_inr, currency, status, is_demo")
+      .select("*")
       .single();
 
     if (insertErr || !payment) {
-      return errorResponse(insertErr?.message ?? "Could not persist payment order.", 500);
+      return errorResponse(insertErr?.message ?? "Could not persist Direct UPI payment.", 500);
     }
+
+    const payRef = payment.payment_code || payment.receipt_number;
+    const params = new URLSearchParams({
+      pa: merchantUpiId,
+      pn: merchantDisplayName.slice(0, 50),
+      tr: payRef,
+      tn: `INFOVERSE ${referenceLabel}`.slice(0, 60),
+      am: totalPayableInr.toFixed(2),
+      cu: "INR",
+    });
+    const upiIntentUri = `upi://pay?${params.toString()}`;
+
+    await auth.serviceClient
+      .from("payments")
+      .update({ upi_intent_uri: upiIntentUri })
+      .eq("id", payment.id);
 
     if (applicationId) {
       await auth.serviceClient
@@ -153,13 +157,32 @@ Deno.serve(async (req) => {
     }
 
     return jsonResponse({
-      payment,
-      razorpayKeyId: gateway === "RAZORPAY" ? rzpKeyId : null,
-      mode: gateway === "RAZORPAY" ? "RAZORPAY_TEST" : "DEMO_MODE",
+      payment: { ...payment, upi_intent_uri: upiIntentUri },
+      upiIntentUri,
+      breakdown: {
+        basePremiumInr,
+        gstInr,
+        totalPayableInr,
+      },
+      merchantConfig: {
+        merchant_upi_id: merchantUpiId,
+        merchant_display_name: merchantDisplayName,
+        merchant_qr_url: merchantConfig?.merchant_qr_url ?? null,
+        supported_apps: merchantConfig?.supported_apps ?? [
+          "Google Pay",
+          "PhonePe",
+          "Paytm",
+          "BHIM UPI",
+        ],
+        payment_instructions:
+          merchantConfig?.payment_instructions ??
+          "Pay using any UPI app and submit your 12-digit UTR number for verification.",
+        is_placeholder: merchantConfig?.is_placeholder ?? true,
+        bank_verification_enabled: merchantConfig?.bank_verification_enabled ?? false,
+      },
+      mode: "DIRECT_UPI",
       notice:
-        gateway === "DEMO_TEST"
-          ? "Razorpay credentials are not configured; running in explicit Demo Payment Test Mode. No real funds are processed."
-          : "Razorpay order created successfully.",
+        "Complete payment in your UPI app and submit your UTR number. Payment enters Verification Pending until confirmed by an administrator or bank API.",
     });
   } catch (err) {
     return errorResponse(err instanceof Error ? err.message : "Unexpected error", 500);

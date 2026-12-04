@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/feedback";
-import { DemoDataBadge, SectionHeader } from "@/components/brand/infoverse-logo";
+import { SectionHeader } from "@/components/brand/infoverse-logo";
 import { getAuthenticatedProfile } from "@/lib/supabase/server";
 import { formatDate, formatInr, formatInrCompact } from "@/lib/utils";
 
@@ -83,7 +83,6 @@ export default async function CustomerPoliciesPage() {
                       <p className="text-xs text-slate-500">
                         {(pol.provider as { name?: string } | null)?.name}
                       </p>
-                      {pol.is_demo && <DemoDataBadge label="DEMO" className="mt-1" />}
                     </td>
                     <td className="p-4 text-xs">
                       {(pol.category as { name?: string } | null)?.name ?? "Insurance"}
